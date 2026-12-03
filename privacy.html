@@ -21,7 +21,7 @@
 </head>
 <body>
   <h1>Blackrow Trails Privacy Policy</h1>
-  <p class="updated">Last updated: 2026-11-21 (general policy); <a href="#ios-1-0">iOS 1.0 disclosures</a> updated: 2026-11-21</p>
+  <p class="updated">Last updated: 2026-11-21 (general policy); <a href="#ios-1-0">iOS 1.0 disclosures</a> updated: 2026-11-21; <a href="#android-1-0-5">Android 1.0.5 disclosures</a> apply beginning with that release</p>
 
   <p>Blackrow Trails ("the app") is private by default. The app has no Blackrow
   account system and shows no ads. Most trip, reservation, and location data
@@ -133,8 +133,10 @@
   ML Kit SDK. The app gives the model your question, the trail's saved public
   details, and the selected trail's alert status and rounded distance from the
   route. It does not give the model your coordinates, recorded tracks, or notes.
-  Blackrow Trails does not send questions or answers to any server, does not use
-  a cloud model, and does not save them; closing the assistant clears them.
+  Except for the optional reporting feature described below, Blackrow Trails
+  does not send your questions or the generated answers to any server. It does
+  not use a cloud model to answer them or save the conversation; closing the
+  assistant clears it.
   Answers are shown as text and are not read aloud. Answers can be wrong and do
   not reflect current trail conditions.</p>
   <p>Setting up the model is a download from Google that you start yourself and
@@ -147,6 +149,33 @@
   contact Google for model and configuration updates. See
   <a href="https://developers.google.com/ml-kit/terms">ML Kit privacy terms</a> and
   <a href="https://developers.google.com/ml-kit/android-data-disclosure">data disclosure</a>.</p>
+
+  <h2 id="android-1-0-5">Android 1.0.5: Age eligibility and optional AI reports</h2>
+  <p>This section applies to Android beginning with Google Play version 1.0.5
+  (build 11). It does not change the iOS disclosures or the treatment of data
+  from earlier Android versions.</p>
+  <p>This Android release is intended for adults 18 and older. Before the
+  trail-question model can be set up or used, the app checks whether Google
+  Play provides a supported signal that verifies adult eligibility. The app
+  does not ask you to provide a date of birth or identity documents to Blackrow.
+  If Play cannot confirm eligibility, including when age information is
+  unavailable or not shared, trail questions stay off. This check does not
+  disable maps or saved walks.</p>
+  <p>If you choose to report an answer, you can review and edit the excerpt
+  before sending it. The app sends up to 2,000 characters and a report
+  identifier over HTTPS to Blackrow's private reporting service, hosted by
+  Cloudflare. It does not automatically attach your location, account details,
+  recorded tracks, or the entire conversation. We record the time of receipt
+  and use reports to review potentially inappropriate answers. Please remove
+  anything private before sending. A network address is used to limit abuse
+  and is not added to the report record. Reports are not published.</p>
+  <p>Stored reports are scheduled for deletion from the active inbox after
+  30 days. Recovery copies expire under Cloudflare's backup schedule. To request
+  earlier deletion, contact the privacy address below and include the report
+  identifier if available. Reports are not tied to a Blackrow account, so we
+  may not be able to identify a report without enough information. Do not
+  include your location, account information, or other sensitive data in your
+  request.</p>
 
   <h2>Travel reservations</h2>
   <p>When you add a reservation by uploading an e-ticket or itinerary PDF or
