@@ -9,6 +9,34 @@
 <title>Blackrow Trails</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
+<style>
+.store-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.store-options .play-download {
+  justify-content: center; min-width: 112px; padding: 0 12px;
+  font-size: min(.9375rem, 18px); font-weight: 600;
+  color: #173c32; background: #f7f5ee; border: 1px solid #799587; text-decoration: none;
+}
+.store-options .play-download:hover { text-decoration: underline; }
+header .play-download:focus-visible { outline-color: #fff; }
+#onboarding-dialog .store-options { margin-top: 12px; }
+#onboarding-dialog .store-options .store-download { margin-top: 0; }
+header:has(.store-options) #region-select { min-width: 140px; }
+@media (max-width: 760px), (pointer: coarse) {
+  header:has(.store-options) { height: auto; padding-block: calc(12px + var(--safe-top)) 12px; flex-wrap: wrap; }
+  header:has(.store-options) h1 { flex: 0 0 auto; width: auto; }
+  header:has(.store-options) .store-options { margin-inline: auto; justify-content: center; }
+}
+@media (max-width: 460px) {
+  header:has(.store-options) #region-select { flex-basis: 100%; }
+}
+#onboarding-dialog:has(.store-options) .onboarding-actions { flex-wrap: wrap; }
+@media (min-width: 761px) and (pointer: fine) {
+  header:has(.store-options) { row-gap: 4px; }
+  header:has(.store-options) nav { min-height: 52px; align-self: stretch; }
+  header:has(.store-options) nav button { min-height: 44px; }
+  header .store-options { margin-left: auto; padding-block: 4px; }
+}
+</style>
 </head>
 <body>
 
@@ -26,9 +54,12 @@
   </div>
   <p class="onboarding-return">Reopen this guide anytime from Planner.</p>
   
-  <a class="store-download" href="https://apps.apple.com/us/app/blackrow-trails/id6811034884">
+  <div class="store-options">
+    <a class="store-download" href="https://apps.apple.com/us/app/blackrow-trails/id6811034884">
     <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40">
   </a>
+    <a class="store-download play-download" href="https://play.google.com/store/apps/details?id=com.trailapp.mobile&amp;utm_source=blackrowtrails&amp;utm_medium=website&amp;utm_campaign=webtrail01&amp;referrer=utm_source%3Dblackrowtrails%26utm_medium%3Dwebsite%26utm_campaign%3Dwebtrail01" aria-label="Get Blackrow Trails for Android on Google Play">Google Play</a>
+  </div>
   
 </dialog>
 
@@ -59,9 +90,12 @@
   </nav>
   <select id="region-select" title="Jump to region"></select>
   
-  <a class="store-download" href="https://apps.apple.com/us/app/blackrow-trails/id6811034884">
+  <div class="store-options">
+    <a class="store-download" href="https://apps.apple.com/us/app/blackrow-trails/id6811034884">
     <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40">
   </a>
+    <a class="store-download play-download" href="https://play.google.com/store/apps/details?id=com.trailapp.mobile&amp;utm_source=blackrowtrails&amp;utm_medium=website&amp;utm_campaign=webtrail01&amp;referrer=utm_source%3Dblackrowtrails%26utm_medium%3Dwebsite%26utm_campaign%3Dwebtrail01" aria-label="Get Blackrow Trails for Android on Google Play">Google Play</a>
+  </div>
   
 </header>
 
