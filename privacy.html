@@ -21,7 +21,7 @@
 </head>
 <body>
   <h1>Blackrow Trails Privacy Policy</h1>
-  <p class="updated">Last updated: 2026-11-21 (general policy); <a href="#ios-1-0">iOS 1.0 disclosures</a> updated: 2026-11-21; <a href="#android-1-0-5">Android 1.0.5 disclosures</a> apply beginning with that release</p>
+  <p class="updated">Last updated: 2026-11-20</p>
 
   <p>Blackrow Trails ("the app") is private by default. The app has no Blackrow
   account system and shows no ads. Most trip, reservation, and location data
@@ -57,7 +57,7 @@
   followed route. Blackrow Trails does not send the raw GPS fix to the developer
   or to any third-party usage analytics service.</p>
   <p>When you center the map on your position or request nearby map, trail,
-  parcel, elevation, radar, or weather data where supported, the provider receives the requested
+  parcel, elevation, or weather data, the provider receives the requested
   map area or point. That area or point can approximate your location. The
   provider also receives the IP address and standard request metadata needed for
   an internet connection.</p>
@@ -79,15 +79,18 @@
   Stop ends the recording watcher. This setting is off by default. You can
   change location access in iOS Settings.</p>
   <p>When you follow a route with trail alerts, the app uses precise location
-  to check whether you are on the route, including while your phone is locked,
-  until you stop following. On Android this runs as a location foreground
-  service with an ongoing notice, and on Android 13 and later the app asks for
+  to check whether you are on the route, including while your phone is locked
+  when permitted by your device and settings. Stop following to stop the
+  alerts. On Android this runs as a location foreground service with an
+  ongoing notice, and on Android 13 and later the app asks for
   notification permission first.</p>
   <p>While you record a track, the app reads the phone's barometer (air
   pressure) to make elevation gain more accurate. Pressure readings stay in
   memory; only the corrected elevations are saved with the track.</p>
-  <p>The camera is used only for the augmented-reality view. The app does not
-  save or send camera images. See <a href="#ios-1-0">iOS 1.0 disclosures</a> for the on-device sign reader within AR.</p>
+  <p>In the live augmented-reality view, the app does not save or send camera images.
+  On supported iOS devices, choosing Read sign text uses selected live frames on
+  this device. The app does not save or send the frames or the displayed text.
+  Readings are unverified and do not change routes or guidance.</p>
 
   <h2>Trail status on the Lock Screen</h2>
   <p>While trail alerts are on, the app shows the trail name, whether you are on
@@ -97,6 +100,10 @@
   contains no coordinates and is removed when you stop following. You can turn
   off Live Activities for Blackrow Trails in iOS Settings, or the Active hike
   notification category in Android Settings.</p>
+  <p>When you record a walk on iPhone, its separate Live Activity can show elapsed
+  recording time (excluding pauses) and recorded distance after a location fix.
+  Anyone who can see your Lock Screen can read these totals. The recording card
+  does not show the walk name, route, or coordinates.</p>
   <p>On iPhone the app also keeps that status, with the distance rounded to 5
   metres, in its local storage so Siri and Shortcuts can answer questions about
   the trail you are following. It is deleted when you stop following or the next
@@ -108,7 +115,7 @@
   your iPhone. The app gives the model your question, the trail's saved public
   details (such as its name, listed length, difficulty, and description), and
   the trail alert status described above. It does not give the model your
-  coordinates, recorded tracks, or notes. In this built-in, on-device mode, Blackrow Trails does not send
+  coordinates, recorded tracks, or notes. In this on-device mode, Blackrow Trails does not send
   questions or answers to any server, does not use a cloud model, and does not
   save them; closing the assistant clears them. Answers can be wrong and do not
   reflect current trail conditions.</p>
@@ -122,8 +129,9 @@
   <p>Siri and the Shortcuts app can ask a trail question, open a trail, or stop
   trail alerts. The app handles these on your iPhone the same way. Apple's
   handling of your Siri requests is covered by Apple's privacy policy.</p>
-  <p>Apple Private Cloud Compute is not enabled in this build. Future activation
-  requires updated disclosures and an explicit choice for each cloud question. This does not govern separately chosen system features such as Siri or Writing Tools.</p>
+  <p>Apple Private Cloud Compute is not enabled for Blackrow’s built-in trail-question mode. This does not control processing selected independently in Apple’s system Siri or Writing Tools. Future activation
+  requires updated disclosures and an explicit choice for each cloud question.</p>
+
   <p>The website does not include the assistant. The Android app has no voice
   questions or Siri; its assistant is described next.</p>
 
@@ -133,10 +141,8 @@
   ML Kit SDK. The app gives the model your question, the trail's saved public
   details, and the selected trail's alert status and rounded distance from the
   route. It does not give the model your coordinates, recorded tracks, or notes.
-  Except for the optional reporting feature described below, Blackrow Trails
-  does not send your questions or the generated answers to any server. It does
-  not use a cloud model to answer them or save the conversation; closing the
-  assistant clears it.
+  Blackrow Trails does not send questions or answers to any server, does not use
+  a cloud model, and does not save them; closing the assistant clears them.
   Answers are shown as text and are not read aloud. Answers can be wrong and do
   not reflect current trail conditions.</p>
   <p>Setting up the model is a download from Google that you start yourself and
@@ -150,33 +156,6 @@
   <a href="https://developers.google.com/ml-kit/terms">ML Kit privacy terms</a> and
   <a href="https://developers.google.com/ml-kit/android-data-disclosure">data disclosure</a>.</p>
 
-  <h2 id="android-1-0-5">Android 1.0.5: Age eligibility and optional AI reports</h2>
-  <p>This section applies to Android beginning with Google Play version 1.0.5
-  (build 11). It does not change the iOS disclosures or the treatment of data
-  from earlier Android versions.</p>
-  <p>This Android release is intended for adults 18 and older. Before the
-  trail-question model can be set up or used, the app checks whether Google
-  Play provides a supported signal that verifies adult eligibility. The app
-  does not ask you to provide a date of birth or identity documents to Blackrow.
-  If Play cannot confirm eligibility, including when age information is
-  unavailable or not shared, trail questions stay off. This check does not
-  disable maps or saved walks.</p>
-  <p>If you choose to report an answer, you can review and edit the excerpt
-  before sending it. The app sends up to 2,000 characters and a report
-  identifier over HTTPS to Blackrow's private reporting service, hosted by
-  Cloudflare. It does not automatically attach your location, account details,
-  recorded tracks, or the entire conversation. We record the time of receipt
-  and use reports to review potentially inappropriate answers. Please remove
-  anything private before sending. A network address is used to limit abuse
-  and is not added to the report record. Reports are not published.</p>
-  <p>Stored reports are scheduled for deletion from the active inbox after
-  30 days. Recovery copies expire under Cloudflare's backup schedule. To request
-  earlier deletion, contact the privacy address below and include the report
-  identifier if available. Reports are not tied to a Blackrow account, so we
-  may not be able to identify a report without enough information. Do not
-  include your location, account information, or other sensitive data in your
-  request.</p>
-
   <h2>Travel reservations</h2>
   <p>When you add a reservation by uploading an e-ticket or itinerary PDF or
   screenshot, the app reads and parses the file on your device. Text extraction
@@ -187,8 +166,6 @@
 
 
   <h2>Trip imports and assistant transfers</h2>
-  <p>The assistant transfer service, tokens and pending packages described in
-  this section do not apply to Blackrow Trails 1.0 for iOS.</p>
   <p>Trip files that you select for manual import are read and reviewed on your
   device. Blackrow Trails does not upload a manually selected trip file.</p>
   <p>If you open a supported Blackrow Trails transfer link created through an AI
@@ -217,26 +194,27 @@
 
   <h2>Maps, weather, and external services</h2>
   <p>To show live maps and conditions, the app fetches data for the area that
-  you are viewing or the point that you tap from third-party providers: The list covers multiple versions. See <a href="#ios-1-0">iOS 1.0 disclosures</a> for its separate weather, parcel and search behavior.</p>
+  you are viewing or the point that you tap from third-party providers:</p>
   <ul>
     <li><strong>Map tiles:</strong> OpenTopoMap, OpenStreetMap, and USGS Topo</li>
     <li><strong>Elevation tiles:</strong> AWS Terrarium</li>
-    <li><strong>Public land and parcels:</strong> The website and iPhone version 1.0
-    request public land and conservation easement boundaries from the USGS National
-    Map. The parcel layer sends the visible map area to the State of Colorado for
-    boundary outlines. It shows no owner names or street addresses. Earlier versions
-    may use county parcel services hosted on Esri’s ArcGIS platform.</li>
+    <li><strong>Public land / parcels:</strong> USGS PAD-US and State of Colorado public parcel boundaries. The parcel layer uses boundary shapes, not owner names or street addresses.</li>
     <li><strong>Trails &amp; features:</strong> USGS National Map, OpenStreetMap/Overpass</li>
-    <li><strong>Weather:</strong> the U.S. National Weather Service for forecasts,
-    RainViewer for radar, and the Iowa Environmental Mesonet as a radar fallback</li>
+    <li><strong>Weather:</strong> the U.S. National Weather Service for point
+    forecasts and active weather alerts</li>
   </ul>
-  <p><strong>Trail search on the website.</strong> When you type at least three
-  characters, the website can send those words to the USGS National Map before
-  you press Search. A fallback search can send the words and the visible map
-  area to <code>overpass-api.de</code> and, if needed, to the Private.coffee
-  mirror at <code>overpass.kumi.systems</code>. These services receive your IP
-  address with the request. For a search near home, the map area can reveal
-  your location.</p>
+  <p>Online trail search sends the words you type (three or more characters) to
+  USGS or, on fallback, to an Overpass server along with the visible map bounds.
+  Enter public trail or place names only, not addresses or personal details.
+  If a requested map point is at your position, it can reveal your precise
+  location. The app does not send your entire recorded track to obtain a forecast.</p>
+  <p>Providers manage their own request logs; deleting data in Blackrow does
+  not erase those logs. See the <a href="https://www.usgs.gov/office-of-the-director/privacy-policies">USGS privacy policy</a>
+  and <a href="https://www.weather.gov/privacy/">National Weather Service privacy policy</a>.
+  An alternate Overpass server operated by Private.coffee may retain limited
+  request metadata, including a truncated IP address, for up to 48 hours.
+  See <a href="https://overpass.kumi.systems/index.html">Private.coffee's Overpass privacy policy</a>
+  for details and deletion requests.</p>
   <p>When a live source is down or you are offline, the app may reuse data it
   fetched earlier for the same area. This reuse involves no network request.</p>
   <p>The app sends a bounding box, tile coordinate, or selected point as needed.
@@ -340,84 +318,17 @@
     you ask the trail assistant a question by voice. Audio is transcribed on your
     iPhone and not saved.</li>
     <li><strong>Motion &amp; Fitness (iOS):</strong> lets the app read the
-    barometer while you record a track, to improve elevation gain. Android needs
-    no permission for this.</li>
-    <li><strong>Camera:</strong> used only for the augmented-reality view. No
-    photos are stored or sent. See the iOS 1.0 disclosures for on-device sign reading and motion sensor use.</li>
+    barometer while you record a track to improve elevation gain. In the iOS
+    camera view, step and motion readings help estimate movement when GPS is weak.
+    Android needs no barometer permission.</li>
+    <li><strong>Camera:</strong> used for the augmented-reality view. Ordinary
+    AR viewing does not save or send camera images.</li>
   </ul>
 
-  <h2 id="ios-1-0">Blackrow Trails 1.0 for iOS</h2>
-  <p>These disclosures apply when you use the first iOS App Store version
-  (Blackrow Trails 1.0). They do not describe the website or Android app and do
-  not indicate that the iOS version is already available.</p>
 
-  <h3>Maps, forecasts and trail searches</h3>
-  <p>This version uses the U.S. National Weather Service for point forecasts
-  and active alerts. It does not request radar data. The app requests public
-  land boundaries, land managers and conservation easements directly from
-  the USGS National Map at <code>edits.nationalmap.gov</code>. For Colorado
-  parcel outlines, it sends the map bounds to <code>gis.colorado.gov</code>
-  and displays boundary shapes without owner names or street addresses.
-  If a requested map or forecast point is at your position, it may reveal
-  your precise location. Blackrow does not send your entire recorded track
-  to obtain a forecast.</p>
-  <p>After you type three or more characters in online trail search, Blackrow
-  can send your search words to the USGS National Map to find matches, without
-  waiting for you to press Search. For a fallback or constrained-connection
-  search, Blackrow can send the words and visible map bounds to overpass-api.de.
-  Providers receive the search and your IP address as part of the request.
-  Their service logs can associate search words or a requested location with
-  network information. This is why Blackrow lists Search History and Precise
-  Location as linked to you for app functionality in its iOS privacy
-  disclosures. Blackrow uses the information to show trail results, maps and
-  forecasts. It does not use these data to track you. Enter public trail or
-  place names and keep personal details out of the search box.</p>
-  <p>Blackrow does not send the words you type for online trail search to
-  the alternate Private.coffee server. That server may retain limited
-  request metadata from other map requests, including a truncated IP address,
-  for up to 48 hours. Provider logs are managed by the providers; deleting your
-  data in Blackrow does not erase those logs. See the privacy policies of
-  <a href="https://www.usgs.gov/office-of-the-director/privacy-policies">USGS</a>,
-  the <a href="https://www.weather.gov/privacy/">National Weather Service</a>,
-  and <a href="https://overpass.kumi.systems/index.html">Private.coffee</a>.</p>
-
-  <h3>Recording, motion and sign text</h3>
-  <p>Trail alerts use location while the phone is locked only as permitted
-  by your settings and device. A separate Live Activity while recording can
-  show elapsed time excluding pauses and, after a location fix, distance.
-  Anyone who can see the Lock Screen can see these totals. The recording card
-  does not show the walk name, route or coordinates.</p>
-  <p>In the iOS camera view, step and motion readings help estimate movement
-  when GPS is weak. Choosing <strong>Read sign text</strong> within the live
-  augmented-reality view reads selected camera frames on your device. Blackrow
-  does not save or send the frames or displayed text. Readings can be wrong
-  and do not change your route or guidance.</p>
-
-  <h3>Apple Writing Tools and Siri</h3>
-  <p>Blackrow's built-in trail-question mode answers on your device. ChatGPT
-  is a separate, optional Apple Writing Tools choice. Blackrow does not send
-  the temporary draft to OpenAI when you open, type in or preview it. You can
-  add public trail facts yourself; trail names may reveal your area.</p>
-  <p>If you choose ChatGPT through Apple, check the request and what text is
-  included before sending. The system may offer your selection or all text
-  in the active editor. Writing Tools may also be available in other editable
-  fields, depending on your device and system settings. Do not include private
-  travel details or notes unless you intend to share them. If you send a request,
-  Apple's extension sends the request, included content and limited context to
-  OpenAI. Apple collects limited service information such as request size and
-  count. Blackrow works without the extension.</p>
-  <p>When you use Apple's extension without signing in to ChatGPT, OpenAI
-  does not train on these requests or retain the request or response unless
-  required by law. If you connect a ChatGPT account, OpenAI's policies and your
-  account controls apply to history and model training. Closing Blackrow's
-  temporary draft clears the local draft, not anything already shared. See
-  <a href="https://www.apple.com/legal/privacy/data/en/third-party-ai/">Apple's ChatGPT extension privacy information</a>
-  and <a href="https://help.openai.com/en/articles/9737562-how-your-data-is-handled-when-you-use-chatgpt-through-apples-integrations">OpenAI's data handling</a>.</p>
-  <p>While a saved public trail detail is visible, Blackrow makes its public
-  catalog text available to Siri if you ask about the displayed trail. Blackrow
-  does not attach your live GPS, recordings, private notes, trail-alert status
-  or account data to that activity. Closing or leaving the detail clears the
-  association. Siri's answer stays in the system experience.</p>
+  <h2>Writing Tools and Siri visible content on iOS</h2>
+  <p>Blackrow's temporary Writing Tools draft is not automatically saved or sent. You choose whether to insert public nearby facts and share text through Apple's system controls; trail names may reveal an approximate area. Blackrow cannot inspect your system ChatGPT account or identify which model edited text.</p>
+  <p>While a public saved trail detail is visible, its safe catalog text is associated with a system activity so Siri can preview it if you ask. No live GPS, recordings, private notes, trail-alert status or account data is attached. Closing or leaving the detail clears the association. Apple and your chosen extension control system consent and processing.</p>
 
   <h2>Children</h2>
   <p>Blackrow Trails is a general-audience outdoor app and is not directed to
@@ -428,9 +339,8 @@
   or this policy change materially.</p>
 
   <h2>Contact</h2>
-  <p>App: Blackrow Trails, operated by Blackrow Trails LLC</p>
+  <p>App: Blackrow Trails</p>
   <p>Privacy questions:
   <a href="mailto:blackrowtech@gmail.com">blackrowtech@gmail.com</a></p>
-  <p>© 2026 Blackrow Trails LLC</p>
 </body>
 </html>

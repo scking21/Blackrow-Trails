@@ -9,8 +9,12 @@
 // but not sw.js, so every returning browser kept serving the broken stylesheet
 // out of 'trail-shell-v8'. Derived from the shell bytes for exactly the reason
 // ASSET_CACHE is — the manual discipline has now failed for both caches.
-const SHELL_CACHE = 'trail-shell-3ab6ef17e820';  // substituted by scripts/emit-sw.mjs from shell bytes
+const SHELL_CACHE = 'trail-shell-2d0ba78349d6';  // substituted by scripts/emit-sw.mjs from shell bytes
 const TILE_CACHE  = 'trail-tiles-v1';   // never rename — holds users' offline map tiles
+// Tiles cached while browsing live apart from downloaded areas, so trimming the
+// browse cache can never evict a tile the user chose to save. The worker only
+// reads TILE_CACHE; page-side downloads are its only writer.
+const BROWSE_CACHE = 'trail-tiles-browse-v1';
 // ASSET_CACHE holds vendored code (pdf.js / tesseract / jeep-sqlite / sql-wasm.wasm
 // — see isResAsset), NOT user data. It is served cache-first with no revalidation,
 // and activate keeps it across SW updates, so its NAME is the only thing that can
@@ -28,7 +32,7 @@ const TILE_CACHE  = 'trail-tiles-v1';   // never rename — holds users' offline
 // TILE_CACHE and DATA_CACHE hold genuine USER DATA and must never be renamed.
 const ASSET_CACHE = 'trail-assets-632618428bc7';  // substituted by scripts/emit-sw.mjs from asset bytes
 const DATA_CACHE  = 'trail-data-v1';    // page-side last-good overlay GeoJSON (must survive SW updates)
-const MAX_TILES   = 4000;            // shared ceiling with page-side offline region downloads
+const MAX_TILES   = 4000;            // ceiling for tiles cached while browsing
 // How long a network-first page or asset may take before a stored copy is served
 // (backcountry signal can stall a request far longer than it takes to fail).
 const NETWORK_WAIT_MS = 3000;
@@ -68,7 +72,7 @@ const SHELL_URLS = new Set(SHELL_ASSETS.map((a) => new URL(a, self.location.href
 // the final www/ bytes. Install refuses a file the CDN has not yet updated, so a
 // half-propagated deploy leaves the previous worker in place instead of caching
 // a mixed shell under the new name. Empty in source, so tests and dev skip it.
-const SHELL_INTEGRITY = {"./":"sha256-MPgEiM+MXBftCXz5I/fXjwEAKjhAINFCgH3bkP4LyC4=","./index.html":"sha256-MPgEiM+MXBftCXz5I/fXjwEAKjhAINFCgH3bkP4LyC4=","./licenses.html":"sha256-2Yvh53+oHSq9wpNNUz8up30612OlpmEqke/9VN//h9w=","./styles.css":"sha256-eQqBYibayWQugnVbezqYzd69eR/z/79EFI7MOuDHDZw=","./vendor/leaflet/leaflet.css":"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=","./vendor/leaflet/leaflet.js":"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=","./geo.js":"sha256-dkNkAjs10NsEVPvF6wmdsQwccBw6sTeM77gOMM37XCw=","./ar.js":"sha256-2EkEN+HzDChlM56X2e/y6+Uf65c8BIK5tNHpFdwdOCA=","./billing.js":"sha256-NiaHeSNOUa3MSWoF6FS2+Hd/nEYloqHdDbo+0s+4Wgo=","./share.js":"sha256-tv0b9YhHuJC03U54FB1rM0cQKAkw5bx5U4kqDYGrLWM=","./analytics.js":"sha256-X6j+VKBZCHw075BwLHcN4e1JDqRB30QUxuSN4d6fPw0=","./reservations.js":"sha256-dCAqJ7WvM5jObm+gLGBkSVfDu0xgpap7SoWaFAr+f+0=","./app.js":"sha256-Zh+Q+xAvKx1PrDJ7KmBRieORPzE57LlRyK2tyrXWyn4="};
+const SHELL_INTEGRITY = {"./":"sha256-tVJsBd6/uWsWamMfzK2zvzojtiwXa5ZGBEVEpzDIOgY=","./index.html":"sha256-tVJsBd6/uWsWamMfzK2zvzojtiwXa5ZGBEVEpzDIOgY=","./licenses.html":"sha256-2Yvh53+oHSq9wpNNUz8up30612OlpmEqke/9VN//h9w=","./styles.css":"sha256-n1PertjiF0OMaYIIc//dPYqhNl51Mg9U0W+znJyGhyE=","./vendor/leaflet/leaflet.css":"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=","./vendor/leaflet/leaflet.js":"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=","./geo.js":"sha256-7bZCRbnjkYJwuwfpsRe3F9r3PWduciC71If8fB8ekOo=","./ar.js":"sha256-9D6kPJXPXeNyekwiszFFPFgUsCe96ZQoWHfLo7hGBHg=","./billing.js":"sha256-kATRAEO0v/12pdeBjpxMPMeSk5uBat11DjoqZkwdR1A=","./share.js":"sha256-tv0b9YhHuJC03U54FB1rM0cQKAkw5bx5U4kqDYGrLWM=","./analytics.js":"sha256-X6j+VKBZCHw075BwLHcN4e1JDqRB30QUxuSN4d6fPw0=","./reservations.js":"sha256-J9T8LTLAjnWzK8vn/geEJ/B/hIpvldr/R8nnsfquCEk=","./app.js":"sha256-9G7zUOhhEfh2ycsLtkrjIZyDSDhWcNCBfrFTetqAFWA="};
 
 // Vendored reservations assets (loaded on demand). Cached on first fetch so the
 // Travel feature keeps working offline afterwards.
@@ -97,7 +101,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys
-        .filter((k) => k !== SHELL_CACHE && k !== TILE_CACHE && k !== ASSET_CACHE && k !== DATA_CACHE)
+        .filter((k) => k !== SHELL_CACHE && k !== TILE_CACHE && k !== BROWSE_CACHE && k !== ASSET_CACHE && k !== DATA_CACHE)
         .map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
@@ -105,7 +109,6 @@ self.addEventListener('activate', (e) => {
 
 const isTile = (url) =>
   /tile\.opentopomap\.org/.test(url) ||
-  /\.tile\.openstreetmap\.org/.test(url) ||
   /s3\.amazonaws\.com\/elevation-tiles-prod\//.test(url) ||   // slope-shading terrain tiles
   /\/tile[s]?\//.test(url);
 
@@ -130,7 +133,7 @@ function trimTiles() {
     // budget global and avoids enumerating/deleting the same keys for each tile.
     pendingTrim = Promise.resolve().then(async () => {
       try {
-        const cache = await caches.open(TILE_CACHE);
+        const cache = await caches.open(BROWSE_CACHE);
         do {
           trimRequested = false;
           const keys = await cache.keys();
@@ -170,11 +173,13 @@ function keepAlive(event) {
   return work => Promise.resolve(work).catch(() => undefined).then(() => complete());
 }
 
-function cacheFirst(event, name, load, accepts, afterWrite) {
+function cacheFirst(event, name, load, accepts, afterWrite, readFirst) {
   const persist = keepAlive(event);
   event.respondWith((async () => {
     const cache = await openCache(name);
-    const hit = await matchCache(cache, event.request, { ignoreSearch: name !== TILE_CACHE });
+    const tiles = name === BROWSE_CACHE;
+    const hit = (readFirst && await matchCache(await openCache(readFirst), event.request, { ignoreSearch: false }))
+      || await matchCache(cache, event.request, { ignoreSearch: !tiles });
     if (hit) {
       persist();
       return hit;
@@ -198,12 +203,17 @@ self.addEventListener('fetch', (e) => {
   const url = req.url;
   if (NATIVE && new URL(url).origin === self.location.origin) return;
 
+  // Public OSM Standard is visible-view only. Keep its server-directed HTTP
+  // caching out of app-owned CacheStorage, including legacy tile hosts.
+  const host = new URL(url, self.location.href).hostname;
+  if (host === 'tile.openstreetmap.org' || host.endsWith('.tile.openstreetmap.org')) return;
+
   // Map tiles: cache-first (serve offline), then network + store.
   if (isTile(url)) {
     const terrain = isCorsTile(url);
-    cacheFirst(e, TILE_CACHE,
+    cacheFirst(e, BROWSE_CACHE,
       () => terrain ? fetch(req) : fetch(req, { mode: 'no-cors' }),
-      response => !terrain || response.ok, trimTiles);
+      response => !terrain || response.ok, trimTiles, TILE_CACHE);
     return;
   }
 
@@ -213,7 +223,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Cross-origin requests that are not tiles (live APIs, radar images) are
+  // Cross-origin requests that are not map tiles (such as live APIs) are
   // always fresh: no respondWith, so the browser fetches them directly.
   const target = new URL(url, self.location.href);
   if (target.origin !== self.location.origin) return;

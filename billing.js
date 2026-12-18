@@ -66,6 +66,10 @@ window.Billing = (function () {
       initPromise = (async () => {
         const { store, ProductType, Platform } = api();
         const stores = [Platform.APPLE_APPSTORE, Platform.GOOGLE_PLAY];
+        // This app refreshes product metadata only on an explicit iOS Retry. The
+        // plugin defaults to ignoring update() for ten minutes after startup.
+        // Bound manual attempts below instead; never retry purchase/restore here.
+        if (platform === 'ios') store.minTimeBetweenUpdates = 0;
         store.register(stores.flatMap(p => [
           { id: PRODUCTS.monthly, type: ProductType.PAID_SUBSCRIPTION, platform: p },
           { id: PRODUCTS.yearly,  type: ProductType.PAID_SUBSCRIPTION, platform: p }
@@ -86,6 +90,10 @@ window.Billing = (function () {
 
   // Pull current subscription status from the store (call on app start).
   async function refresh() {
+    if (platform === 'ios') {
+      void ready(); // subscription catalog must not gate verified native access
+      return applyOwned();
+    }
     if (!(await ready())) return false;
     return applyOwned();
   }
@@ -111,8 +119,18 @@ window.Billing = (function () {
 
   // Shape-compatible with the old RevenueCat getOfferings(): the paywall reads
   // `.availablePackages[].product.{identifier,priceString}` for live pricing.
-  async function getOfferings() {
+  let catalogReload = null, lastCatalogReload = -Infinity;
+  async function getOfferings(options) {
     if (!(await ready())) return null;
+    if (platform === 'ios' && options?.reload === true) {
+      if (!catalogReload && Date.now() - lastCatalogReload >= 2000) {
+        lastCatalogReload = Date.now();
+        catalogReload = Promise.resolve().then(() => api().store.update()).finally(() => { catalogReload = null; });
+      }
+    }
+    // A reopened paywall joins the same native query, even for a passive read.
+    // No public cancel/restart handle for the bridge's SKProductsRequest.
+    if (platform === 'ios' && catalogReload) await catalogReload;
     const availablePackages = [];
     for (const term of ['monthly', 'yearly']) {
       const id = PRODUCTS[term];
@@ -126,6 +144,8 @@ window.Billing = (function () {
     if (!(await ready())) return 'unavailable';
     const productId = PRODUCTS[term];
     if (!productId) { console.warn('[Billing] unknown term', term); return 'unavailable'; }
+    // A previous offer is not authoritative while an explicit App Store reload is pending.
+    if (platform === 'ios' && catalogReload) return 'unavailable';
     const o = offerFor(productId);
     if (!o || !o.offer || !o.canPurchase) { console.warn('[Billing] no offer for', productId); return 'unavailable'; }
     try {
@@ -149,6 +169,18 @@ window.Billing = (function () {
 
   // Restore purchases (App Store / Play require a visible "Restore" path).
   async function restoreResult() {
+    const native = Cap?.Plugins?.BillingEntitlement;
+    if (platform === 'ios' && typeof native?.syncPurchases === 'function') {
+      try {
+        const result = await native.syncPurchases();
+        const active = result.active === true;
+        window.Entitlement?.setFromStore?.(active);
+        return active ? 'restored' : 'none';
+      } catch (_) {
+        // An unsuccessful sync is not evidence that a previously verified grant expired.
+        return 'unavailable';
+      }
+    }
     if (!(await ready())) return 'unavailable';
     try {
       const result = await api().store.restorePurchases();
@@ -195,6 +227,13 @@ window.Billing = (function () {
 
   // Expiration need not produce a purchase-queue event. Recheck while open and
   // when resuming; StoreKit reads its on-device signed entitlement cache.
+  if (platform === 'ios') {
+    const native = Cap?.Plugins?.BillingEntitlement;
+    if (typeof native?.addListener === 'function') {
+      Promise.resolve(native.addListener('entitlementChanged', () => { void refresh(); }))
+        .catch(() => {}); // existing foreground recheck remains available
+    }
+  }
   if (platform === 'ios' && window.setInterval) {
     window.setInterval(() => { if (!document.hidden) void refresh(); }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });

@@ -9,33 +9,17 @@
 <title>Blackrow Trails</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
+
 <style>
-.store-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
-.store-options .play-download {
-  justify-content: center; min-width: 112px; padding: 0 12px;
-  font-size: min(.9375rem, 18px); font-weight: 600;
-  color: #173c32; background: #f7f5ee; border: 1px solid #799587; text-decoration: none;
-}
-.store-options .play-download:hover { text-decoration: underline; }
-header .play-download:focus-visible { outline-color: #fff; }
-#onboarding-dialog .store-options { margin-top: 12px; }
-#onboarding-dialog .store-options .store-download { margin-top: 0; }
-header:has(.store-options) #region-select { min-width: 140px; }
-@media (max-width: 760px), (pointer: coarse) {
-  header:has(.store-options) { height: auto; padding-block: calc(12px + var(--safe-top)) 12px; flex-wrap: wrap; }
-  header:has(.store-options) h1 { flex: 0 0 auto; width: auto; }
-  header:has(.store-options) .store-options { margin-inline: auto; justify-content: center; }
-}
-@media (max-width: 460px) {
-  header:has(.store-options) #region-select { flex-basis: 100%; }
-}
-#onboarding-dialog:has(.store-options) .onboarding-actions { flex-wrap: wrap; }
-@media (min-width: 761px) and (pointer: fine) {
-  header:has(.store-options) { row-gap: 4px; }
-  header:has(.store-options) nav { min-height: 52px; align-self: stretch; }
-  header:has(.store-options) nav button { min-height: 44px; }
-  header .store-options { margin-left: auto; padding-block: 4px; }
-}
+.store-options { display:flex; gap:8px 14px; flex-wrap:wrap; align-items:center; }
+.store-download { display:inline-flex; align-items:center; min-height:44px; flex:none; }
+.store-download:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.store-download img { display:block; }
+header:has(.store-options) { flex-wrap:wrap; height:auto; min-height:calc(84px + var(--safe-top)); padding-bottom:8px; }
+header .play-download { color:white; }
+#onboarding-dialog .store-options { margin-top:12px; }
+body:has(#onboarding-dialog[open]) header .store-options { visibility:hidden; }
+@media (max-width:600px) { header .store-options { flex:0 0 100%; } }
 </style>
 </head>
 <body>
@@ -45,29 +29,36 @@ header:has(.store-options) #region-select { min-width: 140px; }
     <img src="assets/icons/phosphor/tree-evergreen.svg" alt="" width="32" height="32">
     <button id="onboarding-skip" type="button">Skip guide</button>
   </div>
-  <p id="onboarding-step" class="onboarding-step" aria-live="polite">1 of 5</p>
+  <p id="onboarding-step" class="onboarding-step" aria-live="polite">1 of 6</p>
   <h2 id="onboarding-title" tabindex="-1">Find a trail</h2>
   <p id="onboarding-copy"></p>
+  <section id="onboarding-ai-setup" class="assistant-setup-content" aria-label="Optional AI setup" hidden></section>
+  <button id="onboarding-without-ai" type="button" hidden>Continue without AI</button>
+  <div id="onboarding-preferences" hidden></div>
   <div class="onboarding-actions">
     <button id="onboarding-back" type="button">Back</button>
     <button id="onboarding-next" type="button">Next</button>
   </div>
-  <p class="onboarding-return">Reopen this guide anytime from Planner.</p>
-  
-  <div class="store-options">
+
+<div class="store-options">
     <a class="store-download" href="https://apps.apple.com/us/app/blackrow-trails/id6811034884">
     <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40">
   </a>
     <a class="store-download play-download" href="https://play.google.com/store/apps/details?id=com.trailapp.mobile&amp;utm_source=blackrowtrails&amp;utm_medium=website&amp;utm_campaign=webtrail01&amp;referrer=utm_source%3Dblackrowtrails%26utm_medium%3Dwebsite%26utm_campaign%3Dwebtrail01" aria-label="Get Blackrow Trails for Android on Google Play">Google Play</a>
   </div>
-  
+</dialog>
+
+<dialog id="assistant-setup-dialog" class="trail-assistant-dialog" aria-labelledby="assistant-setup-title">
+  <h2 id="assistant-setup-title" tabindex="-1">AI setup &amp; requirements</h2>
+  <div id="assistant-setup-content" class="assistant-setup-content"></div>
+  <button id="assistant-setup-close" type="button">Continue with trails and maps</button>
 </dialog>
 
 <dialog id="map-app-dialog" class="map-app-dialog" aria-labelledby="map-app-dialog-title" aria-describedby="map-app-dialog-copy">
-  <h2 id="map-app-dialog-title">Open trailhead directions with</h2>
-  <p id="map-app-dialog-copy">Choose once and Blackrow will use that app next time. You can change it later in Planner.</p>
+  <h2 id="map-app-dialog-title" tabindex="-1" autofocus>Open listed parking with</h2>
+  <p id="map-app-dialog-copy">You’ll need a separate road map covering the drive if you lose service.</p>
   <p id="map-app-dialog-status" role="status">Checking the map apps installed on this device...</p>
-  <div id="map-app-options" class="map-app-options"></div>
+  <div id="map-app-options" class="map-app-options"></div><button id="map-app-copy-point" type="button" class="map-app-cancel">Copy coordinates</button><input id="map-app-point" type="text" aria-label="Listed parking" readonly hidden><span id="map-app-copy-status" role="status"></span>
   <button id="map-app-cancel" class="map-app-cancel" type="button">Cancel</button>
 </dialog>
 
@@ -84,25 +75,48 @@ header:has(.store-options) #region-select { min-width: 140px; }
     <span>Blackrow Trails</span>
   </h1>
   <nav>
-    <button class="active" data-tab="map"><img src="assets/icons/phosphor/map-trifold.svg" alt=""><span class="nav-label">Map</span></button>
-    <button data-tab="planner"><img src="assets/icons/phosphor/clipboard-text.svg" alt=""><span class="nav-label">Planner</span><span class="nav-count" aria-live="polite"></span></button>
-    <button data-tab="reservations"><img src="assets/icons/phosphor/car.svg" alt=""><span class="nav-label">Travel</span></button>
+    <button class="trail-control active" data-tab="map"><img src="assets/icons/phosphor/map-trifold.svg" alt=""><span class="nav-label">Map</span></button>
+    <button class="trail-control" data-tab="planner"><img src="assets/icons/phosphor/clipboard-text.svg" alt=""><span class="nav-label">Planner</span><span class="nav-count" aria-live="polite"></span></button>
+    <button class="trail-control" data-tab="reservations"><img src="assets/icons/phosphor/car.svg" alt=""><span class="nav-label">Travel</span></button>
   </nav>
-  <select id="region-select" title="Jump to region"></select>
-  
-  <div class="store-options">
+  <div class="region-picker"><span id="region-picker-value" aria-hidden="true"></span><select id="region-select" title="Jump to region"></select></div>
+
+<div class="store-options">
     <a class="store-download" href="https://apps.apple.com/us/app/blackrow-trails/id6811034884">
     <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40">
   </a>
     <a class="store-download play-download" href="https://play.google.com/store/apps/details?id=com.trailapp.mobile&amp;utm_source=blackrowtrails&amp;utm_medium=website&amp;utm_campaign=webtrail01&amp;referrer=utm_source%3Dblackrowtrails%26utm_medium%3Dwebsite%26utm_campaign%3Dwebtrail01" aria-label="Get Blackrow Trails for Android on Google Play">Google Play</a>
   </div>
-  
 </header>
 
 <div class="tab active" id="tab-map">
+  <section id="hike-actions" aria-label="Hiking controls">
+    <button id="hike-ar" class="trail-control" type="button"><img src="assets/icons/field/ar-view.svg" alt=""><span>AR</span></button>
+    <button id="mobile-weather-forecast" class="trail-control" type="button" aria-pressed="false"><img src="assets/icons/field/forecast.svg" alt=""><span>Weather Forecast</span></button>
+    <p id="forecast-mode-hint" role="status" hidden>Tap a point on the map for the U.S. forecast and alerts.</p>
+    <p id="hike-action-status" role="status" hidden></p>
+  </section>
   <section class="ready-hero" aria-labelledby="ready-title">
-    <p class="ready-eyebrow">TRAIL READINESS</p>
-    <h2 id="ready-title">Explore Trails</h2>
+    <p class="ready-eyebrow">EXPLORE YOUR AREA</p>
+    <h2 id="ready-title">Find your next trail</h2>
+    <p class="nearby-intro">Start near you, or search a trail or place. Location is used only when you ask.</p>
+    <div class="nearby-actions">
+      <button id="ready-nearby" type="button">Find nearby trails &amp; landmarks</button>
+      <button id="ready-ask-area" type="button">Ask about this area</button>
+      <button id="ready-search-place" type="button">Search a trail or place</button>
+    </div>
+    <p id="ready-location-status" role="status"></p>
+    <section id="nearby-places" aria-labelledby="nearby-places-title" hidden>
+      <h3 id="nearby-places-title">Nearby on this device</h3>
+      <p id="nearby-places-status" role="status"></p>
+      <ol id="nearby-places-results"></ol>
+    </section>
+    <section id="assistant-setup-notice" class="assistant-setup-notice" aria-label="New AI setup guidance" hidden>
+      <p><strong>AI is optional.</strong> Learn what the trail assistant needs and check this device’s readiness.</p>
+      <p class="assistant-readiness" data-assistant-readiness role="status"></p>
+      <button type="button" data-assistant-setup>AI setup &amp; requirements</button>
+      <button id="assistant-setup-dismiss" type="button">Not now</button>
+    </section>
   </section>
   <section class="active-trail-card" id="ready-selected-trail" hidden aria-label="Selected trail" aria-controls="detail">
     <div class="trail-ring" aria-hidden="true"><img src="assets/icons/phosphor/circle-dashed.svg" alt=""></div>
@@ -119,7 +133,9 @@ header:has(.store-options) #region-select { min-width: 140px; }
     </div>
     <div class="selected-trail-actions"><button id="ready-view-details" type="button">View selected trail</button><button id="ready-camera" type="button" hidden>View trail in camera</button><button id="ready-show-map" type="button">Show on map</button><button id="ready-clear-selection" type="button">Clear selection</button></div>
   </section>
-  <div class="map-card">
+  <p id="base-toast" class="map-availability-notice" role="status" hidden></p>
+  <div class="map-card" id="ready-map-card">
+    <button id="ready-map-expand" type="button" aria-controls="ready-map-card" aria-expanded="false">Expand map</button>
     <div id="map"></div>
     <button id="layers-sheet-toggle" class="map-options-btn" type="button" aria-controls="map-options" aria-expanded="false">
       <img src="assets/icons/phosphor/stack.svg" alt=""><span>Map options</span>
@@ -152,8 +168,9 @@ header:has(.store-options) #region-select { min-width: 140px; }
     </div>
     <div class="ts-box">
       <span class="ts-ico">🔍</span>
-      <input id="ts-input" type="search" placeholder="Search trails by name…" autocomplete="off" aria-label="Search trails by name">
+      <input id="ts-input" type="search" placeholder="Search a trail or place…" autocomplete="off" aria-label="Search trails or places" aria-describedby="ts-privacy-note">
     </div>
+    <p id="ts-privacy-note">Online search sends names to USGS or Overpass as you type. Enter only public trail or place names.</p>
     <div id="ts-results"></div>
   </div>
   <section class="readiness-panel" aria-label="Hike readiness">
@@ -169,7 +186,7 @@ header:has(.store-options) #region-select { min-width: 140px; }
     </button>
     <button class="readiness-row" id="ready-directions" type="button" disabled>
       <span class="readiness-icon"><img src="assets/icons/phosphor/car.svg" alt=""></span>
-      <span class="readiness-copy"><strong>Trailhead directions</strong><small id="ready-directions-detail">Select a trail to get directions</small></span>
+      <span class="readiness-copy"><strong>Road directions</strong><small id="ready-directions-detail">Select a trail to get directions</small></span>
       <span class="readiness-state pending"><img src="assets/icons/phosphor/arrow-right.svg" alt=""></span>
     </button>
     <button class="change-trail-btn" id="ready-change" type="button" aria-controls="trail-search" aria-expanded="false">Search trails</button>
@@ -190,7 +207,7 @@ header:has(.store-options) #region-select { min-width: 140px; }
       <div id="mode-btns" style="display:flex;flex-wrap:wrap;gap:6px"></div>
     </section>
     <section>
-      <h2>Land Layers <span id="land-status" title="USGS PAD-US live data status"></span></h2>
+      <h2>Land Layers <span id="land-status" title="PAD-US live data status"></span></h2>
       <label class="layer-row"><input type="checkbox" checked data-layer="nf"><span class="swatch" style="background:#a8c8a0"></span>National Forest</label>
       <label class="layer-row"><input type="checkbox" checked data-layer="nps"><span class="swatch" style="background:#cf9b6c"></span>National Park (NPS)</label>
       <label class="layer-row"><input type="checkbox" checked data-layer="wild"><span class="swatch" style="background:#6f9e6b"></span>Wilderness</label>
@@ -201,7 +218,7 @@ header:has(.store-options) #region-select { min-width: 140px; }
     <section>
       <h2>Cadastral <span id="cad-status"></span></h2>
       <label class="layer-row"><input type="checkbox" data-cad="parcels"><span class="swatch" style="background:transparent;border-color:#555"></span>Parcel boundaries (Colorado)</label>
-      <label class="layer-row"><input type="checkbox" checked data-cad="esmt"><span class="swatch" style="background:#7e57c2"></span>Conservation easements (USGS PAD-US)</label>
+      <label class="layer-row"><input type="checkbox" checked data-cad="esmt"><span class="swatch" style="background:#7e57c2"></span>Conservation Easements</label>
     </section>
     <section>
       <h2>Points of Interest <span id="poi-status"></span></h2>
@@ -250,15 +267,6 @@ header:has(.store-options) #region-select { min-width: 140px; }
       <div class="legend-row"><span class="dot" style="background:#7a2bd0"></span>51°+ — extreme</div>
       <div style="font-size: 0.6875rem;color:var(--muted);margin-top:6px;line-height:1.4">Computed live from elevation tiles. 30–45° is the prime slab-avalanche range. Slopes below 27° are left clear. Zoom in for detail.</div>
     </section>
-    <section>
-      <h2>Weather <span id="radar-status"></span></h2>
-      <label class="layer-row"><input type="checkbox" id="radar-toggle"><span class="swatch" style="background:linear-gradient(90deg,#69f078,#f2e36a,#f2a23a,#e23b2e,#b026d3)"></span>Precipitation radar</label>
-      <div class="legend-row" style="margin-top:8px"><span class="dot" style="background:#69f078"></span>Light</div>
-      <div class="legend-row"><span class="dot" style="background:#f2a23a"></span>Moderate</div>
-      <div class="legend-row"><span class="dot" style="background:#e23b2e"></span>Heavy</div>
-      <div class="legend-row"><span class="dot" style="background:#b026d3"></span>Intense / hail</div>
-      <div style="font-size: 0.6875rem;color:var(--muted);margin-top:6px;line-height:1.4">Live radar (RainViewer). Shows the most recent scan time. Live data — not cached for offline.</div>
-    </section>
     <section id="detail">
       <button id="detail-close" title="Close">✕</button>
       <h3 id="d-name"></h3>
@@ -273,7 +281,8 @@ header:has(.store-options) #region-select { min-width: 140px; }
       <a class="official-source-link" id="d-source" target="_blank" rel="noopener" style="display:none">Official trail information</a>
       <div class="trail-detail-actions">
       <button class="directions-btn" id="d-assistant" type="button" hidden>Ask about this trail</button>
-      <a class="directions-btn" id="d-directions" target="_blank" rel="noopener">Directions to trailhead</a>
+      <a class="directions-btn" id="d-directions" target="_blank" rel="noopener" aria-describedby="d-directions-info">Directions to listed parking</a><p class="desc" id="d-directions-info" role="status"></p><button hidden id="d-copy-point" type="button" class="plan-btn">Copy parking coordinates</button><input id="d-point" type="text" aria-label="Listed parking" readonly hidden><span id="d-copy-status" role="status"></span>
+      <button class="directions-btn" id="d-offline" type="button">Save this area offline</button>
       <button class="directions-btn" id="d-ar" style="display:none">Point toward trailhead</button>
       <button class="directions-btn tr-fol" id="d-follow" type="button" aria-describedby="d-follow-help" disabled>Start trail alerts</button>
       <p class="desc" id="d-follow-help">This guide has no mapped route for off-route alerts. Choose a mapped segment to see its route and start alerts.</p>
@@ -300,6 +309,7 @@ header:has(.store-options) #region-select { min-width: 140px; }
     <section class="trip-kit" id="trail-assistant-entry" hidden>
       <h2>Trail assistant</h2>
       <p class="planner-sub">Ask about a trail using the details saved in Blackrow.</p>
+      <p class="assistant-readiness" data-assistant-readiness role="status"></p>
       <button class="app-guide-open" id="trail-assistant-open" type="button">Ask a trail question</button>
     </section>
 
@@ -328,7 +338,7 @@ header:has(.store-options) #region-select { min-width: 140px; }
       <button id="plan-clear" title="Remove all trails">Clear all</button>
     </div>
     <p class="planner-sub">Choose a trail, then add it to a day.</p>
-    <button id="app-guide-open" class="app-guide-open" type="button">How to use Blackrow Trails</button>
+    <button type="button" class="app-guide-open" data-assistant-setup>AI setup &amp; requirements</button>
     <button id="customize-view-open" class="app-guide-open" type="button">Choose what you see</button>
     <button id="plan-add-trail" class="btn-paid planner-add-trail" type="button">Add a trail</button>
     <div class="planner-head" style="margin:0 0 12px">
@@ -346,7 +356,7 @@ header:has(.store-options) #region-select { min-width: 140px; }
       <div class="pt"><div class="pt-val" id="pt-gain">0 ft</div><div class="pt-lab">Elev. Gain</div></div>
       <div class="pt"><div class="pt-val" id="pt-time">0.0 h</div><div class="pt-lab">Est. Time</div></div>
     </div>
-    <a class="directions-btn" id="plan-directions" target="_blank" rel="noopener" style="display:none;margin-bottom:16px">🧭 Directions to all trailheads</a>
+    <a class="directions-btn" id="plan-directions" target="_blank" rel="noopener" aria-describedby="plan-directions-info" style="display:none;margin-bottom:8px">Directions to listed parking</a><p class="planner-sub" id="plan-directions-info" role="status" hidden></p>
     <div class="trip-meta-row">
       <label for="trip-start">Trip start date</label>
       <input id="trip-start" type="date">
@@ -380,6 +390,15 @@ header:has(.store-options) #region-select { min-width: 140px; }
       <input id="wp-file" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" style="display:none">
       <div class="plan-list" id="wp-list"></div>
     </div>
+
+    <details class="planner-disclosure" id="recorded-walks">
+      <summary>Saved Walks</summary>
+      <div class="recorded-walks-content">
+        <p class="planner-sub">Open a recording on the map. Walks are saved on this device.</p>
+        <p id="recorded-walks-empty" class="planner-sub">No walks saved yet.</p>
+        <ul id="recorded-walks-list" class="recorded-walks-list" aria-label="Saved walk recordings" hidden></ul>
+      </div>
+    </details>
 
     <div class="trip-kit" id="trip-kit-section">
       <h2 style="margin:0 0 4px;font-size: 1.0625rem">Trip Kit</h2>
@@ -418,6 +437,9 @@ header:has(.store-options) #region-select { min-width: 140px; }
     <div class="trip-kit" id="trail-alert-settings">
       <h2 style="margin:0 0 4px;font-size:1.0625rem">Trail alerts</h2>
       <p class="planner-sub" style="margin-bottom:12px">Blackrow speaks only while you are actively following a trail. Apple VoiceOver is not required.</p>
+      <label style="display:block"><input id="trail-alert-off-route" type="checkbox" checked> Sound and vibration when off route</label>
+      <label style="display:block"><input id="trail-alert-back-on-route" type="checkbox" checked> Sound and vibration when back on route</label>
+      <p class="planner-sub">Visual trail status stays on. These choices do not start tracking or request permission. Select a mapped route and tap Start trail alerts when ready; location permission is requested then. You can skip setup and change these choices later.</p>
       <label for="trail-alert-voice" style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:5px">Voice</label>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <select id="trail-alert-voice" style="min-width:0;max-width:100%;min-height:44px;flex:1 1 190px;padding:8px 10px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;font:inherit">
@@ -454,20 +476,22 @@ header:has(.store-options) #region-select { min-width: 140px; }
       <button id="privacy-manage-storage" class="app-guide-open" type="button">Manage stored data</button>
       <button id="privacy-wipe" style="padding:9px 14px;border:1px solid #c0392b;background:#fff;color:#c0392b;border-radius:8px;font-size: 0.875rem;font-weight:600;cursor:pointer">Delete local field data and settings</button>
       <p id="privacy-status" style="margin:10px 0 0;font-size: 0.75rem;color:var(--accent);min-height:15px"></p>
-      <p class="planner-sub" style="margin:12px 0 0"><a href="licenses.html">Open-source licenses</a> · © 2026 Blackrow Trails LLC</p>
-      
-      <p class="planner-sub">Apple, the Apple logo, and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
-      
+      <p class="planner-sub" style="margin:12px 0 0"><a href="licenses.html">Open-source licenses</a></p>
     </div>
   </div>
 </div>
+
+
 
 <dialog id="trail-assistant-dialog" class="trail-assistant-dialog" aria-labelledby="trail-assistant-title">
   <div class="trail-assistant-heading">
     <h2 id="trail-assistant-title">Trail assistant</h2>
     <button id="trail-assistant-close" type="button" aria-label="Close trail assistant">Close</button>
   </div>
+  <button type="button" data-assistant-setup>AI setup &amp; requirements</button>
   <p id="trail-assistant-privacy" class="planner-sub">Answers are generated on this device. Questions and answers are not saved by Blackrow or sent to an AI service.</p>
+
+
   <div id="trail-assistant-processing-controls" hidden>
     <label for="trail-assistant-processing">Answer using</label>
     <select id="trail-assistant-processing"><option value="on-device">On-device model</option><option value="private-cloud-compute">Apple Private Cloud Compute</option></select>
@@ -477,6 +501,14 @@ header:has(.store-options) #region-select { min-width: 140px; }
   <select id="trail-assistant-trail"></select>
   <p id="trail-assistant-context" class="planner-sub"></p>
   <a id="trail-assistant-source" target="_blank" rel="noopener noreferrer" hidden>Saved trail source</a>
+  <p id="trail-assistant-saved-details" class="planner-sub"></p>
+  <button id="trail-assistant-area-update" type="button" hidden>Area results changed. Use updated area and start a new conversation</button>
+
+  <button id="trail-assistant-compare-area" type="button" hidden disabled>Compare nearby hikes on device</button>
+  <p id="trail-assistant-area-note" class="planner-sub" hidden>These are map search results, not AI recommendations. Compare uses the available on-device model and only the listed facts; without that model, the source-labeled options below remain available. Mapped segments may not be complete hikes, and access and conditions are unverified.</p>
+  <div id="trail-assistant-area-options" hidden></div>
+  <div id="trail-assistant-conversation" role="log" aria-label="Trail conversation" aria-live="polite" aria-relevant="additions"></div>
+  <button id="trail-assistant-reset" type="button">New conversation</button>
   <form id="trail-assistant-form">
     <label for="trail-assistant-question">Your question</label>
     <textarea id="trail-assistant-question" rows="3" maxlength="2000" placeholder="What should I know about this trail?" required autocomplete="off"></textarea>
@@ -489,12 +521,12 @@ header:has(.store-options) #region-select { min-width: 140px; }
     </div>
   </form>
   <p id="trail-assistant-status" role="status" aria-live="polite"></p>
-  <section id="trail-assistant-response" aria-label="Assistant response" hidden>
+  <section id="trail-assistant-response" aria-label="Assistant response" aria-live="polite" hidden>
     <h3>Answer</h3>
     <p id="trail-assistant-answer"></p>
   </section>
   <p id="trail-assistant-voice-note" class="planner-sub">Voice questions are transcribed on this device.</p>
-  <p id="trail-assistant-not-navigation" class="planner-sub"><strong>Not navigation guidance.</strong> Each question starts fresh. Answers can be mistaken. Saved trail details and trail alert status cannot confirm current closures, weather or safe passage, and the assistant does not create a navigable route. Follow marked trails, signs and an official map, and call emergency services if you are in danger.</p>
+  <p id="trail-assistant-not-navigation" class="planner-sub"><strong>Not navigation guidance.</strong> Recent exchanges are remembered while this dialog stays open on the same trail. Older exchanges may be omitted to fit the on-device model. Closing or changing trails clears the conversation. Cloud questions start fresh. Answers can be mistaken. Saved trail details and trail alert status cannot confirm current closures, weather or safe passage, and the assistant does not create a navigable route. Follow marked trails, signs and an official map, and call emergency services if you are in danger.</p>
 </dialog>
 
 <div class="tab" id="tab-reservations">
@@ -519,7 +551,7 @@ header:has(.store-options) #region-select { min-width: 140px; }
     <ul class="feature-list">
       <li><span class="fi">🗺️</span><span><strong>Custom Route Planner</strong> — draw, edit &amp; snap routes to the trail network</span></li>
       <li><span class="fi">⬇️</span><span><strong>Offline Map Downloads</strong> — topo maps that work when cell service drops</span></li>
-      <li><span class="fi">🗻</span><span><strong>Advanced Overlays</strong> — land borders, slope-angle shading &amp; live weather</span></li>
+      <li><span class="fi">🗻</span><span><strong>Advanced Overlays</strong> — land borders and slope-angle shading</span></li>
       <li><span class="fi">🔔</span><span><strong>Safety Alerts</strong> — wrong-turn audio warnings when you drift off route</span></li>
     </ul>
 

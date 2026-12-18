@@ -146,10 +146,10 @@
   #land-status.loading, #cad-status.loading, #trail-status.loading, #poi-status.loading, #camp-status.loading, #offroad-status.loading { color: #b8860b; }
   #land-status.error, #cad-status.error, #trail-status.error, #poi-status.error, #camp-status.error, #offroad-status.error { color: var(--hard); }
   /* Serving previously-fetched (last-good) data because the live source is unreachable. */
-  #land-status.stale, #cad-status.stale, #trail-status.stale, #poi-status.stale, #camp-status.stale, #offroad-status.stale, #slope-status.stale, #radar-status.stale { color: #b8860b; }
+  #land-status.stale, #cad-status.stale, #trail-status.stale, #poi-status.stale, #camp-status.stale, #offroad-status.stale, #slope-status.stale { color: #b8860b; }
   /* Budget-blocked on a satellite link — informational, not an error: texts and
      alerts still work, bulk/tile data is paused and served from cache. */
-  #land-status.satellite, #cad-status.satellite, #trail-status.satellite, #poi-status.satellite, #camp-status.satellite, #offroad-status.satellite, #slope-status.satellite, #radar-status.satellite { color: var(--moderate); }
+  #land-status.satellite, #cad-status.satellite, #trail-status.satellite, #poi-status.satellite, #camp-status.satellite, #offroad-status.satellite, #slope-status.satellite { color: var(--moderate); }
   .leg-line { display: inline-block; width: 20px; height: 0; vertical-align: middle; flex-shrink: 0; }
   .name-popup .leaflet-popup-content { margin: 8px 12px; font-size: 0.8125rem; line-height: 1.35; }
   .name-popup .leaflet-popup-content small { color: var(--muted); }
@@ -545,6 +545,7 @@
   #ts-results { margin-top:6px; background:#fff; border-radius:10px; box-shadow:0 6px 22px rgba(0,0,0,.25);
     max-height:min(56vh, 420px); overflow-y:auto; display:none; }
   #ts-results.open { display:block; }
+  #ts-privacy-note { margin: .35rem .5rem; font-size: .85rem; line-height: 1.3; }
   .ts-group { font-size: 0.625rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
     color:#7a8174; padding:8px 12px 4px; }
   .ts-item { display:flex; gap:8px; align-items:flex-start; padding:9px 12px; cursor:pointer; border-top:1px solid #f0efe9; }
@@ -780,6 +781,15 @@
     --mint-100: #dff4df;
     --ready-text: #f7fbf8;
     --ready-panel: rgba(240, 248, 239, .94);
+    /* Compact trail chrome: destinations and hiking actions share one visual scale. */
+    --trail-control-size: 56px;
+    --trail-control-icon: 23px;
+    --trail-control-caption: min(.6875rem, 18px);
+    --trail-control-gap: 2px;
+    --trail-control-radius: 14px;
+    --trail-control-ink: #c0d9c8;
+    --trail-control-selected-ink: #062f28;
+    --trail-control-selected-bg: rgba(174, 222, 183, .92);
   }
   .ready-hero, .ready-discovery, .active-trail-card, .readiness-panel, .map-options-btn,
   .mobile-sheet-head, .mobile-map-actions { display: none; }
@@ -799,6 +809,11 @@
 
   .planner-disclosure { margin: 18px 0; border: 1px solid var(--line); border-radius: 12px; background: #f8faf6; }
   .planner-disclosure > summary { padding: 12px 16px; min-height: 44px; box-sizing: border-box; cursor: pointer; font-weight: 650; }
+  .recorded-walks-content { padding: 0 16px 12px; }
+  .recorded-walks-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .recorded-walks-list > li + li { margin-top: 6px; }
+  .recorded-walks-list button { width: 100%; min-height: 44px; padding: 8px 10px; text-align: left; font: inherit; color: var(--text); background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
+  .recorded-walks-list button span { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 2px; }
   .planner-disclosure .membership-card { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
   .planner-add-trail { width: 100%; margin: 0 0 18px; }
   .planner-wrap button, .planner-wrap input[type="date"], .planner-wrap summary { min-height: 44px; }
@@ -845,14 +860,6 @@
       height: 66px; min-height: 66px; padding: 4px; border: 1px solid rgba(209, 239, 216, .58); border-radius: 18px;
       background: rgba(15, 82, 66, .88); box-shadow: 0 12px 36px rgba(2, 32, 27, .36);
     }
-    nav button {
-      position: relative; flex: 1; min-width: 0; height: 56px; min-height: 56px; padding: 5px 8px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      color: #c0d9c8; border: 0; border-radius: 14px; font-size: min(0.6875rem, 18px);
-    }
-    nav button img { display: block; width: 23px; height: 23px; opacity: .82; filter: invert(91%) sepia(11%) saturate(359%) hue-rotate(82deg); }
-    nav button.active { color: #062f28; background: rgba(174, 222, 183, .92); border: 0; }
-    nav button.active img { opacity: 1; filter: invert(14%) sepia(20%) saturate(2025%) hue-rotate(117deg); }
     .nav-count:not(:empty) { position: absolute; top: 3px; left: calc(50% + 7px); margin: 0; }
 
     .tab { min-height: 0; }
@@ -953,7 +960,7 @@
     .map-card .leaflet-control-zoom a:last-child { border-radius: 0 0 50% 50%; }
     .map-card .leaflet-top.leaflet-left { left: auto; right: 8px; }
     #locate-btn { right: 12px !important; bottom: 54px !important; width: auto !important; height: 48px !important; border: 0 !important; background: rgba(248, 252, 246, .96) !important; }
-    #dl-area-btn, #sos-btn, #wp-btn, #track-btn, #tools-btn, #sat-btn { display: none !important; }
+    #dl-area-btn, #sos-btn, #wp-btn, #tools-btn, #sat-btn { display: none !important; }
     .map-options-btn {
       display: flex; position: absolute; z-index: 1000; left: 12px; bottom: 54px; align-items: center; gap: 7px;
       min-height: 48px; padding: 0 11px; border: 0; border-radius: 24px; background: rgba(248, 252, 246, .92);
@@ -1106,20 +1113,6 @@
     .active-trail-stats { flex-wrap: wrap; row-gap: 6px; }
   }
 
-.store-download {
-  display: inline-flex; align-items: center; min-height: 44px; flex: none; border-radius: 6px;
-}
-.store-download img { display: block; }
-.store-download:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-header .store-download { color: #fff; }
-header:has(.store-download) #region-select { min-width: 0; }
-#onboarding-dialog .store-download { margin-top: 12px; }
-body:has(#onboarding-dialog[open]) header .store-download { visibility: hidden; }
-@media (max-width: 600px) {
-  header:has(.store-download) { column-gap: 12px; }
-  header:has(.store-download) #region-select { flex: 1 1 0; width: auto; }
-}
-
 /* First-use guide follows the app's existing cream and forest-green palette. */
 #onboarding-dialog {
   width: min(480px, calc(100vw - 32px));
@@ -1201,6 +1194,7 @@ body:has(#onboarding-dialog[open]) header .store-download { visibility: hidden; 
 .trail-assistant-heading > * { min-width: 0; max-width: 100%; }
 .trail-assistant-heading h2, #trail-assistant-entry h2 { margin: 0 0 8px; font-size: 1.125rem; }
 .trail-assistant-dialog label { display: block; font-weight: 700; margin: 16px 0 6px; }
+#chatgpt-shortcut-dialog [hidden] { display: none !important; }
 .trail-assistant-dialog select, .trail-assistant-dialog textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 10px; border: 1px solid #a9b4aa; border-radius: 8px; background: white; color: #213c2e; font: inherit; font-size: 1rem; }
 .trail-assistant-dialog textarea { resize: vertical; }
 .trail-assistant-dialog button { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; padding: 9px 14px; border: 1px solid #2e6b34; border-radius: 8px; background: white; color: #24552e; font: inherit; font-weight: 600; cursor: pointer; }
@@ -1234,3 +1228,170 @@ body:has(#onboarding-dialog[open]) header .store-download { visibility: hidden; 
   #ready-discovery button:focus-visible { outline: 2px solid #174d3f; outline-offset: 2px; }
   #ready-discovery-search { margin-top: 10px; }
 }
+
+/* Nearby discovery uses the same controls on web and both native platforms. */
+.nearby-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nearby-actions button, #ready-map-expand, #trail-assistant-reset {
+  min-height: 44px; padding: 10px 14px; border: 1px solid #99b5a1;
+  border-radius: 10px; background: #edf5eb; color: #123f32; font: inherit; cursor: pointer;
+}
+.nearby-actions button:first-child { background: #d2edbb; font-weight: 700; }
+#nearby-places h3 { margin: 12px 0 4px; font-size: 1rem; }
+#nearby-places p { margin: 4px 0; }
+#nearby-places ol { margin: 0; padding-inline-start: 1.6rem; }
+#nearby-places li { padding-block: 4px; overflow-wrap: anywhere; }
+#nearby-places small { display: block; }
+.nearby-intro, #ready-location-status { font-size: .9375rem; line-height: 1.5; }
+#ready-location-status:empty { display: none; }
+#ready-map-expand { position: absolute; left: 12px; top: 12px; z-index: 1000; box-shadow: 0 2px 6px #0002; }
+.ready-map-expanded .map-card { height: 75dvh; min-height: 360px; }
+.ready-discovery-result[aria-pressed="true"] { outline: 3px solid #437048; outline-offset: -3px; }
+#trail-assistant-conversation section { padding: 8px 12px; border-left: 3px solid #86a991; margin: 12px 0; background: #f3f7f1; }
+#trail-assistant-conversation p, #trail-assistant-saved-details { white-space: pre-wrap; overflow-wrap: anywhere; }
+#trail-assistant-response h3 { font-size: 1rem; overflow-wrap: anywhere; }
+.ts-item { width: 100%; background: white; border: 0; text-align: left; font: inherit; min-height: 44px; }
+.nearby-actions button:focus-visible, #ready-map-expand:focus-visible, .ts-item:focus-visible,
+#trail-assistant-reset:focus-visible { outline: 3px solid #71a94c; outline-offset: 3px; }
+@media (min-width: 761px) and (pointer: fine) {
+  #tab-map.active { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto auto minmax(380px, 1fr) auto; overflow-y: auto; }
+  #tab-map .ready-hero { display: block; grid-area: 1 / 1; padding: 16px 22px; }
+  #tab-map .ready-hero h2 { margin: 0 0 8px; }
+  #ready-selected-trail:not([hidden]) { display: block; grid-area: 2 / 1; padding: 12px 22px; background: #edf5eb; }
+  #ready-selected-trail .trail-ring { display: none; }
+  .map-card { position: relative; grid-area: 3 / 1; min-height: 380px; }
+  #ready-discovery { display: block; grid-area: 4 / 1; padding: 16px 22px; }
+  #ready-discovery-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+  #ready-discovery-results button { min-height: 60px; padding: 12px; border: 1px solid #aac2a9; border-radius: 10px; background: #f2f7ef; text-align: left; font: inherit; color: #174b36; }
+  #ready-discovery-results strong, #ready-discovery-results small { display: block; }
+  #map-options { grid-area: 1 / 2 / 5 / 3; }
+}
+#ready-discovery #ready-discovery-close { display: none; }
+.mapped-segment-picker-open #ready-discovery #ready-discovery-close { display: block; }
+@media (min-width: 761px) and (pointer: fine) {
+  #ready-map-expand { left: 58px; }
+  #trail-search { display: none; }
+  .trail-picker-open #trail-search { display: block; position: fixed; top: 100px; left: 24px; width: min(520px, calc(100vw - 48px)); z-index: 4500; }
+}
+
+.assistant-setup-notice { margin-top: 14px; padding: 12px; border: 1px solid #a4b9a7; border-radius: 12px; background: #f1f6ec; color: #203e30; }
+.assistant-setup-notice[hidden], #onboarding-ai-setup[hidden], #onboarding-without-ai[hidden] { display: none; }
+.assistant-setup-notice p { margin: 0 0 10px; line-height: 1.5; }
+.assistant-setup-notice button, .assistant-setup-content button, #onboarding-without-ai { min-height: 44px; padding: 10px 12px; margin: 4px 4px 8px 0; font: inherit; border: 1px solid #8ba891; border-radius: 9px; background: #fff; color: #214e35; cursor: pointer; }
+.assistant-setup-content p { line-height: 1.5; }
+.assistant-setup-status { font-weight: 700; }
+.assistant-setup-content button:disabled { opacity: .6; }
+.assistant-setup-notice button:focus-visible, .assistant-setup-content button:focus-visible { outline: 3px solid #33774c; outline-offset: 3px; }
+
+#hike-actions { position: sticky; top: 0; z-index: 1100; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #123d30; grid-column: 1 / -1; }
+/* A map-only host has no action strip. Do not apply compact chrome to its floating recorder. */
+.map-record-fallback {
+  position: absolute; z-index: 1000; right: 12px; bottom: 236px;
+  height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px;
+  border-radius: 22px; border: 1px solid #cfcabd; background: #fff;
+  font-size: min(1.25rem, 20px); color: #c0392b; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+#hike-actions > #mobile-weather-forecast { display: none; }
+#forecast-mode-hint { flex-basis: 100%; margin: 2px 0 0; color: #f7fbf8; font-size: .875rem; }
+#hike-actions > .trail-control {
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1;
+  min-height: 48px; padding: 8px 16px; border: 0; border-radius: 12px;
+  background: #fff; color: #123d30; font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+#hike-actions > .trail-control img { width: var(--trail-control-icon); height: var(--trail-control-icon); }
+@media (max-width: 760px), (pointer: coarse) {
+  #hike-actions {
+    gap: 0; padding: 4px; border: 1px solid rgba(209, 239, 216, .58); border-radius: 18px;
+    background: #104f40;
+  }
+  nav .trail-control, #hike-actions > .trail-control {
+    flex: 1; min-width: 0; min-height: var(--trail-control-size);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--trail-control-gap); padding: 5px 8px; border: 0; border-radius: var(--trail-control-radius);
+    background: transparent; color: var(--trail-control-ink); cursor: pointer;
+    font-size: var(--trail-control-caption); font-weight: normal;
+  }
+  nav .trail-control { position: relative; height: var(--trail-control-size); }
+  #hike-actions > .trail-control {
+    /* Align every icon with the tab's centered one-line stack. If a caption
+       wraps, grow the entire action row below this common icon baseline. */
+    justify-content: flex-start; padding-inline: 3px;
+    padding-top: max(5px, calc((var(--trail-control-size) - var(--trail-control-icon) - var(--trail-control-gap) - 1lh) / 2));
+    overflow-wrap: break-word; text-align: center;
+  }
+  nav .trail-control > img, #hike-actions > .trail-control > img {
+    display: block; flex: none; width: var(--trail-control-icon); height: var(--trail-control-icon);
+    opacity: .82; filter: invert(91%) sepia(11%) saturate(359%) hue-rotate(82deg);
+  }
+  nav .trail-control.active, #hike-actions > .trail-control[aria-pressed="true"] {
+    color: var(--trail-control-selected-ink); background: var(--trail-control-selected-bg); font-weight: 600;
+  }
+  nav .trail-control.active > img, #hike-actions > .trail-control[aria-pressed="true"] > img {
+    opacity: 1; filter: invert(14%) sepia(20%) saturate(2025%) hue-rotate(117deg);
+  }
+  nav .trail-control:focus-visible, #hike-actions > .trail-control:focus-visible {
+    outline: 2px solid var(--mint-300); outline-offset: 1px;
+  }
+  #hike-actions > #mobile-weather-forecast { display: flex; }
+}
+#hike-actions #recording-panel { position: static !important; flex-basis: 100%; min-width: 0 !important; width: 100%; box-sizing: border-box; margin: 0; }
+#hike-actions #recording-panel button { min-height: 44px; }
+#hike-action-status { flex-basis: 100%; margin: 0; color: #fff; }
+@media (min-width: 761px) and (pointer: fine) {
+  #tab-map.active { grid-template-rows: auto auto auto minmax(380px, 1fr) auto; }
+  #hike-actions { grid-area: 1 / 1 / 2 / 3; }
+  #tab-map .ready-hero { grid-area: 2 / 1; }
+  #ready-selected-trail:not([hidden]) { grid-area: 3 / 1; }
+  .map-card { grid-area: 4 / 1; }
+  #ready-discovery { grid-area: 5 / 1; }
+  #map-options { grid-area: 2 / 2 / 6 / 3; }
+}
+.assistant-readiness { margin: 6px 0; font-weight: 700; }
+.assistant-readiness[data-state="ready"] { color: #1f6b3a; }
+.assistant-readiness[data-state="unchecked"] { font-weight: 400; }
+
+/* WKWebView 15.0–15.3 has no UA dialog stylesheet or top layer. */
+dialog:not([open]) { display: none; }
+dialog[data-blackrow-legacy-dialog][open] {
+  box-sizing: border-box; display: block; position: fixed;
+  left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0 !important;
+  max-height: calc(100vh - 48px); overflow-y: auto;
+}
+.blackrow-legacy-dialog-backdrop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #10251c99; }
+
+
+/* Keep the real native picker active. Its visible value can use two lines
+   on a narrow viewport without shrinking the user's text or clipping it. */
+.region-picker { display: contents; }
+#region-picker-value { display: none; }
+@media (max-width: 600px) {
+  header:has(.region-picker--ready) { height: auto; min-height: calc(128px + var(--safe-top)); }
+  .region-picker--ready {
+    position: relative; display: flex; flex: 0 0 100%; min-width: 0;
+    min-height: 44px; box-sizing: border-box; align-items: center;
+    border: 1px solid rgba(165, 223, 178, .42); border-radius: 14px;
+    background: rgba(5, 70, 58, .7); color: var(--ready-text, #f4f1e8);
+    padding: 7px 36px 7px 11px;
+  }
+  .region-picker--ready #region-picker-value {
+    display: block; min-width: 0; font-size: .875rem; line-height: 1.25;
+    overflow-wrap: anywhere; pointer-events: none;
+  }
+  .region-picker--ready::after {
+    content: ""; position: absolute; right: 15px; top: calc(50% - 5px);
+    width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0;
+    transform: rotate(45deg); pointer-events: none;
+  }
+  .region-picker--ready #region-select {
+    position: absolute; inset: 0; width: 100%; max-width: 100%;
+    height: 100%; opacity: 0; margin: 0;
+  }
+  .region-picker--ready:focus-within { outline: 2px solid #8fc98f; outline-offset: 2px; }
+}
+
+/* App map notices sit outside the Leaflet and map-control stacking contexts. */
+.map-availability-notice {
+  flex: 0 0 auto; margin: 0 0 8px; padding: 6px 12px;
+  background: rgba(31,58,36,.92); color: #fff; border-radius: 12px;
+  font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere;
+}
+.map-availability-notice[hidden] { display: none; }

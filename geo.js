@@ -105,7 +105,7 @@
   // ambiguous: another stretch of trail (a separate part, or one at least 30 m away
   // along the line, like the far leg of a switchback) lies within 5 m of the best
   // match, so anchoring to it could hop between branches.
-  function nearestOnLines(lines, position) {
+  function nearestOnLines(lines, position, includeTravelDetails) {
     if (!lines || !lines.length || !Number.isFinite(position.latitude) || !Number.isFinite(position.longitude)) return null;
     var cosLat = Math.cos(toRad(position.latitude)), candidates = [];
     function local(c) {
@@ -127,11 +127,21 @@
     var ambiguous = candidates.some(function (c) {
       return (c.part !== best.part || Math.abs(c.along - best.along) >= 30) && c.distance <= best.distance + 5;
     });
-    return {
+    var projection = {
       latitude: position.latitude + toDeg(best.n / R_EARTH),
       longitude: position.longitude + toDeg(best.e / (R_EARTH * cosLat)),
       distance: best.distance,
       ambiguous: ambiguous
+    };
+    if (includeTravelDetails) { projection.part = best.part; projection.along = best.along; }
+    return projection;
+  }
+
+  // The position eastMeters and northMeters away from a position.
+  function offset(position, eastMeters, northMeters) {
+    return {
+      latitude: position.latitude + toDeg(northMeters / R_EARTH),
+      longitude: position.longitude + toDeg(eastMeters / (R_EARTH * Math.cos(toRad(position.latitude))))
     };
   }
 
@@ -193,10 +203,11 @@
   // coverage gap cannot draw a cliff. Returns { d, terrain } (terrain: heights used).
   // Clip each source segment to a 100m neighborhood BEFORE sampling so long
   // segments crossing the hiker remain visible without unbounded subdivision.
-  function projectTrailDetail(lines, position, heading, pitch, width, height, fov, elevationAt) {
+  function projectTrailDetail(lines, position, heading, pitch, width, height, fov, elevationAt, roll) {
     if (![position.latitude, position.longitude, heading, pitch, width, height, fov].every(Number.isFinite) ||
         width <= 0 || height <= 0 || fov <= 20 || fov >= 120) return { d: '', terrain: false };
     var h = toRad(heading), p = toRad(pitch), focal = width / (2 * Math.tan(toRad(fov) / 2));
+    var r = Number.isFinite(roll) ? toRad(roll) : 0, cr = Math.cos(r), sr = Math.sin(r);
     var cosLat = Math.cos(toRad(position.latitude));
     var runs = [], path = [];
     function local(c) {
@@ -210,7 +221,7 @@
       var depth = forward * Math.cos(p) + dz * Math.sin(p);
       if (depth < 1) return null;
       var up = dz * Math.cos(p) - forward * Math.sin(p);
-      return [width / 2 + focal * side / depth, height / 2 - focal * up / depth];
+      return [width / 2 + focal * (side * cr + up * sr) / depth, height / 2 - focal * (up * cr - side * sr) / depth];
     }
     // Liang-Barsky: the parameter range [lo, hi] of (x, y) + t*(dx, dy) inside a box, or null.
     function clip(x, y, dx, dy, minX, minY, maxX, maxY) {
@@ -368,7 +379,7 @@
     trailLines: trailLines, projectTrail: projectTrail,
     backCameraHeading: backCameraHeading, declination: declination,
     decodeTerrarium: decodeTerrarium, terrainTiles: terrainTiles, sampleTerrain: sampleTerrain,
-    projectTrailDetail: projectTrailDetail, nearestOnLines: nearestOnLines,
+    projectTrailDetail: projectTrailDetail, nearestOnLines: nearestOnLines, offset: offset,
     R_EARTH: R_EARTH,
     toRad: toRad, toDeg: toDeg,
     norm360: norm360,
