@@ -9,7 +9,7 @@
 // but not sw.js, so every returning browser kept serving the broken stylesheet
 // out of 'trail-shell-v8'. Derived from the shell bytes for exactly the reason
 // ASSET_CACHE is — the manual discipline has now failed for both caches.
-const SHELL_CACHE = 'trail-shell-2d0ba78349d6';  // substituted by scripts/emit-sw.mjs from shell bytes
+const SHELL_CACHE = 'trail-shell-014b86cd1fdc';  // substituted by scripts/emit-sw.mjs from shell bytes
 const TILE_CACHE  = 'trail-tiles-v1';   // never rename — holds users' offline map tiles
 // Tiles cached while browsing live apart from downloaded areas, so trimming the
 // browse cache can never evict a tile the user chose to save. The worker only
@@ -72,7 +72,7 @@ const SHELL_URLS = new Set(SHELL_ASSETS.map((a) => new URL(a, self.location.href
 // the final www/ bytes. Install refuses a file the CDN has not yet updated, so a
 // half-propagated deploy leaves the previous worker in place instead of caching
 // a mixed shell under the new name. Empty in source, so tests and dev skip it.
-const SHELL_INTEGRITY = {"./":"sha256-tVJsBd6/uWsWamMfzK2zvzojtiwXa5ZGBEVEpzDIOgY=","./index.html":"sha256-tVJsBd6/uWsWamMfzK2zvzojtiwXa5ZGBEVEpzDIOgY=","./licenses.html":"sha256-2Yvh53+oHSq9wpNNUz8up30612OlpmEqke/9VN//h9w=","./styles.css":"sha256-n1PertjiF0OMaYIIc//dPYqhNl51Mg9U0W+znJyGhyE=","./vendor/leaflet/leaflet.css":"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=","./vendor/leaflet/leaflet.js":"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=","./geo.js":"sha256-7bZCRbnjkYJwuwfpsRe3F9r3PWduciC71If8fB8ekOo=","./ar.js":"sha256-9D6kPJXPXeNyekwiszFFPFgUsCe96ZQoWHfLo7hGBHg=","./billing.js":"sha256-kATRAEO0v/12pdeBjpxMPMeSk5uBat11DjoqZkwdR1A=","./share.js":"sha256-tv0b9YhHuJC03U54FB1rM0cQKAkw5bx5U4kqDYGrLWM=","./analytics.js":"sha256-X6j+VKBZCHw075BwLHcN4e1JDqRB30QUxuSN4d6fPw0=","./reservations.js":"sha256-J9T8LTLAjnWzK8vn/geEJ/B/hIpvldr/R8nnsfquCEk=","./app.js":"sha256-9G7zUOhhEfh2ycsLtkrjIZyDSDhWcNCBfrFTetqAFWA="};
+const SHELL_INTEGRITY = {"./":"sha256-tVJsBd6/uWsWamMfzK2zvzojtiwXa5ZGBEVEpzDIOgY=","./index.html":"sha256-tVJsBd6/uWsWamMfzK2zvzojtiwXa5ZGBEVEpzDIOgY=","./licenses.html":"sha256-2Yvh53+oHSq9wpNNUz8up30612OlpmEqke/9VN//h9w=","./styles.css":"sha256-n1PertjiF0OMaYIIc//dPYqhNl51Mg9U0W+znJyGhyE=","./vendor/leaflet/leaflet.css":"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=","./vendor/leaflet/leaflet.js":"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=","./geo.js":"sha256-7bZCRbnjkYJwuwfpsRe3F9r3PWduciC71If8fB8ekOo=","./ar.js":"sha256-9D6kPJXPXeNyekwiszFFPFgUsCe96ZQoWHfLo7hGBHg=","./billing.js":"sha256-kATRAEO0v/12pdeBjpxMPMeSk5uBat11DjoqZkwdR1A=","./share.js":"sha256-tv0b9YhHuJC03U54FB1rM0cQKAkw5bx5U4kqDYGrLWM=","./analytics.js":"sha256-X6j+VKBZCHw075BwLHcN4e1JDqRB30QUxuSN4d6fPw0=","./reservations.js":"sha256-J9T8LTLAjnWzK8vn/geEJ/B/hIpvldr/R8nnsfquCEk=","./app.js":"sha256-EIZXUoVSZYB//9hhwxZtpuj408DNs5Q5q4cxR5yvPMk="};
 
 // Vendored reservations assets (loaded on demand). Cached on first fetch so the
 // Travel feature keeps working offline afterwards.
