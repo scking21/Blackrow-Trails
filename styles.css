@@ -1258,6 +1258,9 @@
   #tab-map .ready-hero h2 { margin: 0 0 8px; }
   #ready-selected-trail:not([hidden]) { display: block; grid-area: 2 / 1; padding: 12px 22px; background: #edf5eb; }
   #ready-selected-trail .trail-ring { display: none; }
+  #ready-selected-trail .active-trail-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  #ready-selected-trail .active-trail-stats span { display: inline-flex; align-items: center; }
+  #ready-selected-trail .active-trail-stats img { width: 15px; height: 15px; margin-right: 4px; }
   .map-card { position: relative; grid-area: 3 / 1; min-height: 380px; }
   #ready-discovery { display: block; grid-area: 4 / 1; padding: 16px 22px; }
   #ready-discovery-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
