@@ -1,0 +1,89 @@
+# Blackrow Trails
+
+> Blackrow Trails is a hiking app for iPhone and Android with trail maps, a day by day trip planner, offline maps and GPS recording. Your precise location is processed on your device and is not sent to Blackrow.
+
+Blackrow Trails is published by Blackrow Tech LLC. It is free to download, with an optional Trail Pro subscription ($4.99 a month or $39.99 a year in the US) that adds custom route drawing, offline recording, itinerary sharing and advance downloads of topographic map areas. Live map searches and US weather need a connection. A map does not confirm access or current trail conditions.
+
+## Get the app
+
+- [Blackrow Trails on the App Store](https://apps.apple.com/us/app/blackrow-trails/id6811034884): iPhone
+- [Blackrow Trails on Google Play](https://play.google.com/store/apps/details?id=com.trailapp.mobile): Android
+- [Website](https://blackrowtrails.com/): the app in a browser
+
+## Trail guide
+
+- [All curated trails](https://blackrowtrails.com/trails/)
+
+### Superstition Wilderness
+
+- [Hikes in Superstition Wilderness](https://blackrowtrails.com/trails/superstition/)
+- [Treasure Loop Trail](https://blackrowtrails.com/trails/superstition/treasure-loop-trail/): easy, 2.4 mi, 500 ft gain
+- [Siphon Draw to Flatiron](https://blackrowtrails.com/trails/superstition/siphon-draw-to-flatiron/): hard, 5.8 mi, 2,800 ft gain
+- [Peralta Trail](https://blackrowtrails.com/trails/superstition/peralta-trail/): moderate, 4.6 mi, 1,400 ft gain
+- [Hieroglyphic Trail](https://blackrowtrails.com/trails/superstition/hieroglyphic-trail/): moderate, 2.8 mi, 650 ft gain
+- [Wave Cave Trail](https://blackrowtrails.com/trails/superstition/wave-cave-trail/): moderate, 3.1 mi, 900 ft gain
+- [First Water / Dutchman](https://blackrowtrails.com/trails/superstition/first-water-dutchman/): moderate, 6.2 mi, 750 ft gain
+- [Massacre Grounds Trail](https://blackrowtrails.com/trails/superstition/massacre-grounds-trail/): moderate, 4.2 mi, 1,100 ft gain
+- [Lost Goldmine Trail](https://blackrowtrails.com/trails/superstition/lost-goldmine-trail/): easy, 5.0 mi, 450 ft gain
+
+### Salida, CO
+
+- [Hikes in Salida, CO](https://blackrowtrails.com/trails/salida/)
+- [Riverside Loop](https://blackrowtrails.com/trails/salida/riverside-loop/): easy, 2.8 mi, 210 ft gain
+- [Pinyon Bluffs Trail](https://blackrowtrails.com/trails/salida/pinyon-bluffs-trail/): easy, 3.5 mi, 380 ft gain
+- [Aspen Vista Trail](https://blackrowtrails.com/trails/salida/aspen-vista-trail/): moderate, 6.1 mi, 1,450 ft gain
+- [Granite Creek Trail](https://blackrowtrails.com/trails/salida/granite-creek-trail/): moderate, 7.4 mi, 1,820 ft gain
+- [Cottonwood Flats](https://blackrowtrails.com/trails/salida/cottonwood-flats/): easy, 1.9 mi, 120 ft gain
+- [Summit Ridge Traverse](https://blackrowtrails.com/trails/salida/summit-ridge-traverse/): hard, 11.2 mi, 3,950 ft gain
+- [Cirque Lake Climb](https://blackrowtrails.com/trails/salida/cirque-lake-climb/): hard, 9.6 mi, 3,200 ft gain
+- [Overlook Spur](https://blackrowtrails.com/trails/salida/overlook-spur/): moderate, 4.3 mi, 980 ft gain
+
+### Houston & Gulf Coast
+
+- [Hikes in Houston & Gulf Coast](https://blackrowtrails.com/trails/houston/)
+- [Seymour Lieberman Exer-Trail](https://blackrowtrails.com/trails/houston/memorial-park-seymour-lieberman-trail/): easy, 2.88 mi, Mostly level gain
+- [Houston Arboretum Trail Network](https://blackrowtrails.com/trails/houston/houston-arboretum-trail-network/): easy, 5 mi network, Mostly level gain
+- [Terry Hershey Hike & Bike Trail](https://blackrowtrails.com/trails/houston/terry-hershey-hike-bike-trail/): easy, 11.05 mi, Mostly level gain
+- [Lake Houston Wilderness Park Trails](https://blackrowtrails.com/trails/houston/lake-houston-wilderness-park-trails/): moderate, 20+ mi network, Flat to gently rolling gain
+- [Pond Loop Trail](https://blackrowtrails.com/trails/houston/sheldon-lake-pond-loop-trail/): easy, 0.6 mi, Level gain
+- [Creekfield Lake ADA Trail](https://blackrowtrails.com/trails/houston/brazos-bend-creekfield-lake-ada-trail/): easy, 0.5 mi, Level gain
+- [Elm Lake Loop](https://blackrowtrails.com/trails/houston/brazos-bend-elm-lake-loop/): moderate, 1.7 mi, Mostly level gain
+- [40 Acre Lake Trail](https://blackrowtrails.com/trails/houston/brazos-bend-forty-acre-lake-trail/): moderate, 1.2 mi, Mostly level gain
+- [Chinquapin Trail](https://blackrowtrails.com/trails/houston/huntsville-chinquapin-trail/): moderate, 6.9 mi, Rolling gain
+- [Stephen F. Austin State Park Trails](https://blackrowtrails.com/trails/houston/stephen-f-austin-state-park-trails/): easy, 5 mi network, Mostly level gain
+- [Galveston Island State Park Trails](https://blackrowtrails.com/trails/houston/galveston-island-state-park-trails/): easy, Varies, Level gain
+- [Village Creek State Park Trails](https://blackrowtrails.com/trails/houston/village-creek-state-park-trails/): easy, Varies, Mostly level gain
+- [Lone Star Hiking Trail](https://blackrowtrails.com/trails/houston/lone-star-hiking-trail/): moderate, 129 mi, Rolling gain
+- [Sam Houston Multiple-Use Trails](https://blackrowtrails.com/trails/houston/sam-houston-multiple-use-trails/): moderate, Trail network, Rolling gain
+- [Kirby Nature Trail](https://blackrowtrails.com/trails/houston/big-thicket-kirby-nature-trail/): easy, 1.5-2.5 mi, Gentle gain
+- [Pitcher Plant Trail](https://blackrowtrails.com/trails/houston/big-thicket-pitcher-plant-trail/): easy, 1 mi, Mostly level gain
+
+### Austin & Hill Country
+
+- [Hikes in Austin & Hill Country](https://blackrowtrails.com/trails/austin/)
+- [Barton Creek Greenbelt Main Trail](https://blackrowtrails.com/trails/austin/barton-creek-greenbelt-main-trail/): moderate, 7.5 mi, Rolling and rocky gain
+- [Ann and Roy Butler Hike-and-Bike Trail](https://blackrowtrails.com/trails/austin/ann-roy-butler-hike-bike-trail/): easy, 10 mi loop, Mostly level gain
+- [Turkey Creek Trail](https://blackrowtrails.com/trails/austin/emma-long-turkey-creek-trail/): moderate, 1.92 mi, Rolling gain
+- [Lower Bull Creek Greenbelt Trail](https://blackrowtrails.com/trails/austin/lower-bull-creek-greenbelt-trail/): moderate, 4.05 mi, Rolling and rocky gain
+- [St. Edwards Greenbelt Trail](https://blackrowtrails.com/trails/austin/st-edwards-greenbelt-trail/): moderate, 3.59 mi, Rolling and rocky gain
+- [Walnut Creek Metropolitan Park Trail](https://blackrowtrails.com/trails/austin/walnut-creek-metro-park-trail/): moderate, 5.32 mi, Rolling gain
+- [Mary Moore Searight Metro Park Trail](https://blackrowtrails.com/trails/austin/mary-moore-searight-park-trail/): easy, 3.97 mi, Rolling gain
+- [Stephenson Nature Preserve Trail](https://blackrowtrails.com/trails/austin/stephenson-nature-preserve-trail/): moderate, 4.08 mi, Rolling and rocky gain
+- [Onion Creek Hike and Bike Trail](https://blackrowtrails.com/trails/austin/mckinney-falls-onion-creek-trail/): easy, 2.8 mi, Gentle gain
+- [Rock Shelter Trail](https://blackrowtrails.com/trails/austin/mckinney-falls-rock-shelter-trail/): moderate, 0.6 mi, Rolling gain
+- [Twin Falls Nature Trail](https://blackrowtrails.com/trails/austin/pedernales-twin-falls-nature-trail/): easy, 0.5 mi, Rolling gain
+- [Wolf Mountain Loop](https://blackrowtrails.com/trails/austin/pedernales-wolf-mountain-loop/): moderate, 5.5 mi, Rolling and rocky gain
+- [Enchanted Rock Summit Trail](https://blackrowtrails.com/trails/austin/enchanted-rock-summit-trail/): moderate, 0.8 mi one-way, Steep granite ascent gain
+- [Enchanted Rock Loop Trail](https://blackrowtrails.com/trails/austin/enchanted-rock-loop-trail/): moderate, 4.6 mi, Rolling and rocky gain
+- [Gorman Falls Trail](https://blackrowtrails.com/trails/austin/colorado-bend-gorman-falls-trail/): hard, 3 mi round trip, Rocky with steep descent gain
+- [Spicewood Canyon Trail](https://blackrowtrails.com/trails/austin/colorado-bend-spicewood-canyon-trail/): moderate, 3 mi, Rolling and rocky gain
+- [Doeskin Ranch Rimrock Trail](https://blackrowtrails.com/trails/austin/balcones-doeskin-rimrock-trail/): hard, 1.6 mi loop, Rocky gain
+- [Doeskin Ranch Indiangrass Trail](https://blackrowtrails.com/trails/austin/balcones-doeskin-indiangrass-trail/): moderate, 1.5 mi, Rolling and rocky gain
+- [Reimers Ranch Hiking Trails](https://blackrowtrails.com/trails/austin/reimers-ranch-hiking-trails/): moderate, 2-3 mi guided routes, Rolling and rocky gain
+- [Southeast Metro Primitive Hiking Trail](https://blackrowtrails.com/trails/austin/southeast-metro-primitive-hiking-trail/): moderate, 3 mi, Steep hills and valleys gain
+
+## Optional
+
+- [Support](https://blackrowtrails.com/support.html)
+- [Privacy policy](https://blackrowtrails.com/privacy.html)
+- [Terms of use](https://blackrowtrails.com/terms.html)

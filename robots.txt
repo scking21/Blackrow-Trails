@@ -1,0 +1,6 @@
+# Blackrow Trails. Search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+Disallow: /native-start.html
+
+Sitemap: https://blackrowtrails.com/sitemap.xml
