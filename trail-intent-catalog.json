@@ -184,34 +184,6 @@
       "sourceURL": null
     },
     {
-      "id": "summit-ridge-traverse",
-      "name": "Summit Ridge Traverse",
-      "region": "salida",
-      "regionLabel": "Salida, CO",
-      "lengthAsListed": "11.2 mi",
-      "difficultyAsListed": "hard",
-      "elevationGainAsListed": "3,950 ft",
-      "estimatedTimeAsListed": "8 h",
-      "description": "Strenuous above-treeline traverse with sustained exposure and route-finding. Alpine start advised; afternoon storms common.",
-      "land": "Wilderness",
-      "sourceLabel": null,
-      "sourceURL": null
-    },
-    {
-      "id": "cirque-lake-climb",
-      "name": "Cirque Lake Climb",
-      "region": "salida",
-      "regionLabel": "Salida, CO",
-      "lengthAsListed": "9.6 mi",
-      "difficultyAsListed": "hard",
-      "elevationGainAsListed": "3,200 ft",
-      "estimatedTimeAsListed": "6.5 h",
-      "description": "Steep climb to a glacial cirque lake at 12,100 ft. Talus near the top; sturdy boots essential.",
-      "land": "Wilderness",
-      "sourceLabel": null,
-      "sourceURL": null
-    },
-    {
       "id": "overlook-spur",
       "name": "Overlook Spur",
       "region": "salida",
