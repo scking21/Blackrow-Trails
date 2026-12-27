@@ -62,14 +62,14 @@
       "name": "Wave Cave Trail",
       "region": "superstition",
       "regionLabel": "Superstition Wilderness",
-      "lengthAsListed": "3.1 mi",
-      "difficultyAsListed": "moderate",
-      "elevationGainAsListed": "900 ft",
-      "estimatedTimeAsListed": "2.3 h",
-      "description": "Short steep climb to a wind-carved cave that frames a perfect \"wave.\" Loose final pitch; hands needed near the top.",
-      "land": "Wilderness",
-      "sourceLabel": null,
-      "sourceURL": null
+      "lengthAsListed": null,
+      "difficultyAsListed": null,
+      "elevationGainAsListed": null,
+      "estimatedTimeAsListed": null,
+      "description": "Wave Cave access only: Pinal County closed the former Carney Springs parking on March 2, 2026 and designates Lost Goldmine East Trailhead for access. The pin marks the designated access/parking point, not the cave or a verified hiking line. Route distance, elevation gain, duration and overall difficulty from this access have not been verified. Check current conditions and permit requirements before hiking.",
+      "land": "Superstition Wilderness / Arizona State Trust Land approach",
+      "sourceLabel": "Pinal County — parking and access only",
+      "sourceURL": "https://www.pinal.gov/m/newsflash/home/detail/2245"
     },
     {
       "id": "first-water-dutchman",
