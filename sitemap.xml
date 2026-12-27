@@ -7,7 +7,6 @@
   <url><loc>https://blackrowtrails.com/licenses.html</loc><priority>0.1</priority></url>
   <url><loc>https://blackrowtrails.com/trails/</loc><priority>0.8</priority></url>
   <url><loc>https://blackrowtrails.com/trails/superstition/</loc><priority>0.7</priority></url>
-  <url><loc>https://blackrowtrails.com/trails/salida/</loc><priority>0.7</priority></url>
   <url><loc>https://blackrowtrails.com/trails/houston/</loc><priority>0.7</priority></url>
   <url><loc>https://blackrowtrails.com/trails/austin/</loc><priority>0.7</priority></url>
   <url><loc>https://blackrowtrails.com/trails/superstition/treasure-loop-trail/</loc><priority>0.6</priority></url>
@@ -18,12 +17,6 @@
   <url><loc>https://blackrowtrails.com/trails/superstition/first-water-dutchman/</loc><priority>0.6</priority></url>
   <url><loc>https://blackrowtrails.com/trails/superstition/massacre-grounds-trail/</loc><priority>0.6</priority></url>
   <url><loc>https://blackrowtrails.com/trails/superstition/lost-goldmine-trail/</loc><priority>0.6</priority></url>
-  <url><loc>https://blackrowtrails.com/trails/salida/riverside-loop/</loc><priority>0.6</priority></url>
-  <url><loc>https://blackrowtrails.com/trails/salida/pinyon-bluffs-trail/</loc><priority>0.6</priority></url>
-  <url><loc>https://blackrowtrails.com/trails/salida/aspen-vista-trail/</loc><priority>0.6</priority></url>
-  <url><loc>https://blackrowtrails.com/trails/salida/granite-creek-trail/</loc><priority>0.6</priority></url>
-  <url><loc>https://blackrowtrails.com/trails/salida/cottonwood-flats/</loc><priority>0.6</priority></url>
-  <url><loc>https://blackrowtrails.com/trails/salida/overlook-spur/</loc><priority>0.6</priority></url>
   <url><loc>https://blackrowtrails.com/trails/houston/memorial-park-seymour-lieberman-trail/</loc><priority>0.6</priority></url>
   <url><loc>https://blackrowtrails.com/trails/houston/houston-arboretum-trail-network/</loc><priority>0.6</priority></url>
   <url><loc>https://blackrowtrails.com/trails/houston/terry-hershey-hike-bike-trail/</loc><priority>0.6</priority></url>
